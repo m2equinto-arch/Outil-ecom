@@ -1,5 +1,5 @@
-import { COLORS, footY } from '../config.js';
-import { box, cyl, group, put } from '../build.js';
+import { COLORS } from '../config.js';
+import { box, cyl, group, put, footY } from '../build.js';
 
 export function buildPoleDesk(pole) {
   const g = group(pole.x, 0, pole.z);
