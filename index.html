@@ -740,11 +740,14 @@
     const handle = slugify(p.seo.handle || p.title);
     const bodyHtml = `<p>${escapeHtml(p.description)}</p>`;
     const headers = [
-      "Handle", "Title", "Body (HTML)", "Vendor", "Product Category", "Type", "Tags",
-      "Option1 Name", "Option1 Value", "Variant Price", "Variant Inventory Qty",
-      "SEO Title", "SEO Description",
-      "Meta Installation", "Meta Alimentation", "Meta Ampoule", "Meta Materiau", "Meta Dimensions",
-      "B1 Eyebrow", "B1 Title", "B1 Description", "B2 Eyebrow", "B2 Title", "B2 Description"
+    "Handle", "Title", "Body (HTML)", "Vendor", "Product Category", "Type", "Tags",
+    "Option1 Name", "Option1 Value", "Variant Price", "Variant Inventory Qty",
+    "SEO Title", "SEO Description",
+    "Installation (product.metafields.custom.installation)",
+    "Alimentation (product.metafields.custom.alimentation)",
+    "Ampoule (product.metafields.custom.ampoule)",
+    "Matériau (product.metafields.custom.materiau)",
+    "Dimensions (product.metafields.custom.dimensions)"
     ];
     const vars = p.variants?.length ? p.variants : [{ color: "Standard", price: "119.90", stock: "0" }];
     const rows = vars.map((v, i) => [
