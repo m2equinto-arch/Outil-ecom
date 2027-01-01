@@ -130,22 +130,10 @@
     }
     button:hover:not(:disabled) { background: var(--sand-soft); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-primary:hover:not(:disabled) { background: #433f3b; }
-    .btn-ok {
-      background: var(--ok);
-      color: #fff;
-      border-color: var(--ok);
-    }
-    .btn-warn {
-      background: var(--warn-bg);
-      color: var(--warn);
-      border-color: #e6cf8f;
-    }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .btn-warn { background: var(--warn-bg); color: var(--warn); border-color: #e6cf8f; }
     .btn-sm { padding: 5px 9px; font-size: 12px; }
 
     .filters {
@@ -162,11 +150,7 @@
       justify-content: space-between;
       align-items: center;
     }
-    .filter-btn.active {
-      background: var(--sand-soft);
-      border-color: var(--text);
-      font-weight: 600;
-    }
+    .filter-btn.active { background: var(--sand-soft); border-color: var(--text); font-weight: 600; }
 
     .product-card {
       border: 1px solid var(--border);
@@ -176,10 +160,7 @@
       cursor: pointer;
       background: var(--panel);
     }
-    .product-card.active {
-      border-color: var(--text);
-      background: var(--sand-soft);
-    }
+    .product-card.active { border-color: var(--text); background: var(--sand-soft); }
     .product-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
     .product-sub {
       font-size: 11px;
@@ -219,11 +200,7 @@
       color: var(--muted);
       background: transparent;
     }
-    .tab.active {
-      color: var(--text);
-      border-bottom-color: var(--text);
-      font-weight: 600;
-    }
+    .tab.active { color: var(--text); border-bottom-color: var(--text); font-weight: 600; }
 
     .card {
       background: var(--panel);
@@ -241,6 +218,7 @@
       align-items: center;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .field { margin-bottom: 10px; }
     .field:last-child { margin-bottom: 0; }
     label {
@@ -440,7 +418,7 @@
 
       <div class="card" style="margin-top:12px;background:#faf8f5;">
         <label for="decisionNote">Remarque (si relance ou génération)</label>
-        <textarea id="decisionNote" placeholder="Ex. : Insister sur le rendu travertin dans B1..."></textarea>
+        <textarea id="decisionNote" placeholder="Ex. : Garder les variantes Jaune / Crème, préciser la hauteur..."></textarea>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
           <button class="btn-ok" id="btnApprove">Valider le produit</button>
           <button class="btn-warn" id="btnRelaunch">Relancer avec remarque</button>
@@ -457,8 +435,8 @@
   <div class="modal">
     <h3>Déposer une idée de produit</h3>
     <div class="field">
-      <label>Nom / Idée du produit</label>
-      <input id="newTitle" placeholder="Ex. : Solen – Applique murale en travertin" />
+      <label>Nom / Idée du produit (optionnel si l'IA nomme)</label>
+      <input id="newTitle" placeholder="Ex. : Brouillon – Suspension marbre" />
     </div>
     <div class="field">
       <label>Lien fournisseur (mémo)</label>
@@ -475,7 +453,7 @@
       </div>
     </div>
     <div class="field">
-      <label>Infos brutes fournisseur (copier-coller specs, dimensions, matières)</label>
+      <label>Infos brutes fournisseur (specs, couleurs, dimensions)</label>
       <textarea id="newNotes" placeholder="Colle ici les infos du fournisseur..."></textarea>
     </div>
     <div class="modal-actions">
@@ -512,16 +490,16 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "maison_japandi_atelier_v3";
+  const STORAGE_KEY = "maison_japandi_atelier_v4";
   const SESSION_KEY = "maison_japandi_gemini_key";
   const SESSION_MODEL = "maison_japandi_gemini_model";
 
   const CHECKLIST_LABELS = [
     "Titre produit au format « Nom – Description courte »",
-    "Variantes couleur et prix vérifiés",
-    "Champs méta Catégorie & Produit complets (dimensions, ampoule, alimentation)",
-    "Blocs éditoriaux B1 et B2 renseignés (sujet, sur-titre, titre, description)",
-    "5 images produit au format 4:5 cohérentes + SEO renseigné"
+    "Au moins 1 variante couleur + prix renseignés",
+    "Champs méta Catégorie & Produit complets (sans « À vérifier »)",
+    "Blocs éditoriaux B1 et B2 renseignés (sur-titre, titre, description)",
+    "SEO complet (titre, description, handle)"
   ];
 
   const DEFAULT_DATA = {
@@ -585,7 +563,7 @@
           { name: "Rédacteur fiche", role: "Titre, description, SEO", status: "valide" },
           { name: "Éditorial B1 / B2", role: "Blocs métaobjets & sujets", status: "valide" },
           { name: "Directeur visuel", role: "5 images 4:5 cohérentes", status: "valide" },
-          { name: "Contrôle qualité", role: "Checklist 5 règles", status: "valide" }
+          { name: "Contrôle qualité", role: "Checklist auto 5 règles", status: "valide" }
         ],
         logs: [{ time: "Modèle", text: "Fiche référence Orlia chargée." }]
       }
@@ -607,13 +585,8 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
-  function getApiKey() {
-    return sessionStorage.getItem(SESSION_KEY) || "";
-  }
-
-  function getModel() {
-    return sessionStorage.getItem(SESSION_MODEL) || "gemini-3.5-flash-lite";
-  }
+  function getApiKey() { return sessionStorage.getItem(SESSION_KEY) || ""; }
+  function getModel() { return sessionStorage.getItem(SESSION_MODEL) || "gemini-3.5-flash-lite"; }
 
   function updateApiPill() {
     const pill = document.getElementById("apiStatus");
@@ -640,9 +613,7 @@
     return new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
   }
 
-  function addLog(p, text) {
-    p.logs.unshift({ time: nowTime(), text });
-  }
+  function addLog(p, text) { p.logs.unshift({ time: nowTime(), text }); }
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -650,6 +621,24 @@
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
+  }
+
+  function runAutoChecks(p) {
+    const hasTitleFormat = /\s[–-]\s/.test(p.title || "") && !(p.title || "").toLowerCase().includes("brouillon");
+    const hasVariants = Array.isArray(p.variants) && p.variants.length > 0 && p.variants.every(v => v.color && v.price);
+    const metaVals = [
+      p.metaCategory.materiel, p.metaCategory.finition, p.metaCategory.eclairage, p.metaCategory.style,
+      p.metaProduct.installation, p.metaProduct.alimentation, p.metaProduct.ampoule, p.metaProduct.materiau, p.metaProduct.dimensions
+    ];
+    const metaOk = metaVals.every(v => v && !String(v).toLowerCase().includes("à vérifier"));
+    const blocsOk = Boolean(p.b1.eyebrow && p.b1.title && p.b1.description && p.b2.eyebrow && p.b2.title && p.b2.description);
+    const seoOk = Boolean(p.seo.title && p.seo.description && p.seo.handle);
+
+    p.checks = [hasTitleFormat, hasVariants, metaOk, blocsOk, seoOk];
+    const qaAgent = p.agents.find(a => a.name.includes("Contrôle"));
+    if (qaAgent && p.status !== "valide") {
+      qaAgent.status = p.checks.every(Boolean) ? "valide" : "refaire";
+    }
   }
 
   function renderFilters() {
@@ -670,7 +659,6 @@
         <span>${label}</span><span>${c}</span>
       </button>
     `).join("");
-
     document.querySelectorAll("[data-filter]").forEach(btn => {
       btn.onclick = () => { state.filter = btn.dataset.filter; saveState(); renderAll(); };
     });
@@ -691,7 +679,6 @@
         </div>
       `;
     }).join("") : `<div style="font-size:12px;color:var(--muted);">Aucun produit.</div>`;
-
     document.querySelectorAll(".product-card").forEach(card => {
       card.onclick = () => { state.selectedId = card.dataset.id; saveState(); renderAll(); };
     });
@@ -711,8 +698,9 @@
     }
 
     const [sLabel] = statusLabel(p.status);
+    const okCount = p.checks.filter(Boolean).length;
     document.getElementById("activeProductTitle").textContent = p.title;
-    document.getElementById("activeProductMeta").textContent = `${sLabel} • ${p.variants.length} variante(s)`;
+    document.getElementById("activeProductMeta").textContent = `${sLabel} • Contrôle ${okCount}/5`;
 
     document.querySelectorAll(".tab").forEach(t => {
       t.classList.toggle("active", t.dataset.tab === state.activeTab);
@@ -726,43 +714,23 @@
         <div class="card">
           <div class="card-title">Infos brutes fournisseur (entrée pour Gemini)</div>
           <div class="grid-2">
-            <div class="field">
-              <label>Lien fournisseur (mémo)</label>
-              <input data-bind="supplierUrl" value="${escapeHtml(p.supplierUrl)}" placeholder="https://..." />
-            </div>
-            <div class="field">
-              <label>Collections</label>
-              <input data-bind="collections" value="${escapeHtml(p.collections)}" />
-            </div>
+            <div class="field"><label>Lien fournisseur (mémo)</label><input data-bind="supplierUrl" value="${escapeHtml(p.supplierUrl)}" placeholder="https://..." /></div>
+            <div class="field"><label>Collections</label><input data-bind="collections" value="${escapeHtml(p.collections)}" /></div>
           </div>
-          <div class="field">
-            <label>Notes / Specs fournisseur</label>
-            <textarea data-bind="notes" placeholder="Colle ici les specs, dimensions, matières...">${escapeHtml(p.notes)}</textarea>
-          </div>
+          <div class="field"><label>Notes / Specs fournisseur</label><textarea data-bind="notes">${escapeHtml(p.notes)}</textarea></div>
         </div>
-
         <div class="card">
           <div class="card-title">Fiche Shopify</div>
-          <div class="field">
-            <label>Titre de produit</label>
-            <input data-bind="title" value="${escapeHtml(p.title)}" />
-          </div>
-          <div class="field">
-            <label>Description</label>
-            <textarea data-bind="description" style="min-height:105px;">${escapeHtml(p.description)}</textarea>
-          </div>
-          <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <div class="field"><label>Titre (Nom – Description courte)</label><input data-bind="title" value="${escapeHtml(p.title)}" /></div>
+          <div class="field"><label>Description</label><textarea data-bind="description" style="min-height:105px;">${escapeHtml(p.description)}</textarea></div>
+          <div class="grid-3">
             <div class="field"><label>Catégorie</label><input data-bind="category" value="${escapeHtml(p.category)}" /></div>
             <div class="field"><label>Type</label><input data-bind="type" value="${escapeHtml(p.type)}" /></div>
             <div class="field"><label>Fournisseur</label><input data-bind="vendor" value="${escapeHtml(p.vendor)}" /></div>
           </div>
         </div>
-
         <div class="card">
-          <div class="card-title">
-            <span>Variantes (Couleur / Prix / Stock)</span>
-            <button class="btn-sm" id="btnAddVariant">+ Ajouter</button>
-          </div>
+          <div class="card-title"><span>Variantes (Couleur / Prix / Stock)</span><button class="btn-sm" id="btnAddVariant">+ Ajouter</button></div>
           ${p.variants.map((v, i) => `
             <div class="variant-row">
               <input data-var-idx="${i}" data-var-key="color" value="${escapeHtml(v.color)}" />
@@ -774,14 +742,14 @@
         </div>
       `;
       document.getElementById("btnAddVariant").onclick = () => {
-        p.variants.push({ color: "Nouvelle couleur", price: "124.90", stock: "0" });
-        saveState(); renderWorkspace();
+        p.variants.push({ color: "Nouvelle couleur", price: p.variants[0]?.price || "124.90", stock: "0" });
+        runAutoChecks(p); saveState(); renderAll();
       };
       ws.querySelectorAll("[data-del-var]").forEach(btn => {
-        btn.onclick = () => { p.variants.splice(Number(btn.dataset.delVar), 1); saveState(); renderWorkspace(); };
+        btn.onclick = () => { p.variants.splice(Number(btn.dataset.delVar), 1); runAutoChecks(p); saveState(); renderAll(); };
       });
       ws.querySelectorAll("[data-var-idx]").forEach(inp => {
-        inp.oninput = () => { p.variants[Number(inp.dataset.varIdx)][inp.dataset.varKey] = inp.value; saveState(); renderProductList(); };
+        inp.oninput = () => { p.variants[Number(inp.dataset.varIdx)][inp.dataset.varKey] = inp.value; runAutoChecks(p); saveState(); renderProductList(); renderAgents(); };
       });
     }
 
@@ -807,8 +775,8 @@
           <div class="field"><label>Dimensions</label><textarea data-mp="dimensions">${escapeHtml(p.metaProduct.dimensions)}</textarea></div>
         </div>
       `;
-      ws.querySelectorAll("[data-mc]").forEach(el => { el.oninput = () => { p.metaCategory[el.dataset.mc] = el.value; saveState(); }; });
-      ws.querySelectorAll("[data-mp]").forEach(el => { el.oninput = () => { p.metaProduct[el.dataset.mp] = el.value; saveState(); }; });
+      ws.querySelectorAll("[data-mc]").forEach(el => { el.oninput = () => { p.metaCategory[el.dataset.mc] = el.value; runAutoChecks(p); saveState(); renderAgents(); }; });
+      ws.querySelectorAll("[data-mp]").forEach(el => { el.oninput = () => { p.metaProduct[el.dataset.mp] = el.value; runAutoChecks(p); saveState(); renderAgents(); }; });
     }
 
     if (state.activeTab === "blocs") {
@@ -828,7 +796,7 @@
         </div>
       `).join("");
       ws.querySelectorAll("[data-block]").forEach(el => {
-        el.oninput = () => { p[el.dataset.block][el.dataset.bkey] = el.value; saveState(); };
+        el.oninput = () => { p[el.dataset.block][el.dataset.bkey] = el.value; runAutoChecks(p); saveState(); renderAgents(); };
       });
     }
 
@@ -865,10 +833,10 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-title">Contrôle qualité</div>
+          <div class="card-title">Contrôle automatique (${okCount}/5)</div>
           ${CHECKLIST_LABELS.map((label, i) => `
             <label class="check-item" style="text-transform:none;font-weight:400;color:var(--text);">
-              <input type="checkbox" data-check="${i}" ${p.checks[i] ? "checked" : ""} />
+              <input type="checkbox" disabled ${p.checks[i] ? "checked" : ""} />
               <span>${label}</span>
             </label>
           `).join("")}
@@ -876,21 +844,20 @@
       `;
       ws.querySelectorAll("[data-seo]").forEach(el => {
         el.oninput = () => {
-          p.seo[el.dataset.seo] = el.value; saveState();
+          p.seo[el.dataset.seo] = el.value; runAutoChecks(p); saveState();
           document.getElementById("seoPrevTitle").textContent = p.seo.title;
           document.getElementById("seoPrevUrl").textContent = `https://maisonjapandi.fr/products/${p.seo.handle}`;
           document.getElementById("seoPrevDesc").textContent = p.seo.description;
+          renderAgents();
         };
-      });
-      ws.querySelectorAll("[data-check]").forEach(cb => {
-        cb.onchange = () => { p.checks[Number(cb.dataset.check)] = cb.checked; saveState(); };
       });
     }
 
     ws.querySelectorAll("[data-bind]").forEach(el => {
       el.oninput = () => {
-        p[el.dataset.bind] = el.value; saveState();
+        p[el.dataset.bind] = el.value; runAutoChecks(p); saveState();
         if (el.dataset.bind === "title") { document.getElementById("activeProductTitle").textContent = p.title; renderProductList(); }
+        renderAgents();
       };
     });
   }
@@ -913,31 +880,27 @@
     renderAgents();
   }
 
-  // Gemini generation
   document.getElementById("btnGenerateGemini").onclick = async () => {
     const p = getSelected();
     if (!p) return;
     const apiKey = getApiKey();
-    if (!apiKey) {
-      document.getElementById("modalApi").classList.add("open");
-      return;
-    }
+    if (!apiKey) { document.getElementById("modalApi").classList.add("open"); return; }
 
     const note = document.getElementById("decisionNote").value.trim();
+    const existingNames = state.products.map(x => x.title.split(/[–-]/)[0].trim()).filter(Boolean).join(", ");
     isGenerating = true;
     p.status = "cours";
     p.agents[0].status = "cours";
     p.agents[1].status = "cours";
-    p.agents[3].status = "attente";
     addLog(p, `Appel Gemini (${getModel()}) en cours...`);
-    saveState();
-    renderAll();
+    saveState(); renderAll();
 
     const prompt = `
-Tu es l'agent éditorial de la marque Maison Japandi (luminaires Japandi / Wabi-Sabi, ton sobre, chaleureux, précis, en français).
-À partir des informations brutes ci-dessous, génère une fiche Shopify complète en JSON strict (sans markdown).
-Règle critique : n'invente jamais de dimensions ou chiffres absents ; si une info manque, mets "À vérifier".
+Tu es l'agent éditorial de la marque Maison Japandi (luminaires Japandi / Wabi-Sabi, ton sobre, naturel, concret, en français).
+Évite absolument les formules grandiloquentes ou clichés IA ("élégance minérale", "quiétude lumineuse", "noblesse du marbre").
+Règle critique : n'invente jamais de dimensions ou chiffres absents ; mets "À vérifier" si manquant.
 
+Noms déjà utilisés dans la boutique (à éviter) : ${existingNames || "aucun"}
 Produit actuel : ${p.title}
 Lien fournisseur (mémo) : ${p.supplierUrl || "non fourni"}
 Notes brutes fournisseur : ${p.notes || "aucune"}
@@ -945,18 +908,20 @@ Remarque / relance : ${note || "aucune"}
 Sujet B1 demandé : ${p.b1.subject}
 Sujet B2 demandé : ${p.b2.subject}
 
-Structure JSON attendue :
+Réponds UNIQUEMENT en JSON strict avec ce schéma :
 {
-  "title": "Nom – Description courte",
-  "description": "Description 2-4 phrases",
+  "name": "Nom court Japandi (1-2 syllabes)",
+  "title": "Nom – Description courte (ex: Kaze – Suspension Japandi en marbre)",
+  "description": "2-3 phrases sobres et utiles",
   "category": "Suspensions lumineuses",
   "type": "Suspension",
   "collections": "Suspension",
+  "variants": [{ "color": "Couleur", "price": "${p.variants?.[0]?.price || "124.90"}", "stock": "0" }],
   "metaCategory": { "materiel": "", "finition": "", "eclairage": "", "style": "" },
   "metaProduct": { "installation": "", "alimentation": "", "ampoule": "", "materiau": "", "dimensions": "" },
-  "b1": { "eyebrow": "", "title": "", "description": "" },
-  "b2": { "eyebrow": "", "title": "", "description": "" },
-  "seo": { "title": "", "description": "", "handle": "" }
+  "b1": { "eyebrow": "Court (2-4 mots)", "title": "Titre sobre", "description": "Description 2-3 phrases" },
+  "b2": { "eyebrow": "Court (2-4 mots)", "title": "Titre sobre", "description": "Description 2-3 phrases" },
+  "seo": { "title": "Nom – Description courte", "description": "Méta-description <= 155 car.", "handle": "nom-description-courte" }
 }
     `.trim();
 
@@ -973,42 +938,49 @@ Structure JSON attendue :
       const data = await res.json();
       if (!res.ok) throw new Error(data.error?.message || `Erreur HTTP ${res.status}`);
 
-      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-      const parsed = JSON.parse(rawText);
+      const parsed = JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
 
       if (parsed.title) p.title = parsed.title;
       if (parsed.description) p.description = parsed.description;
       if (parsed.category) p.category = parsed.category;
       if (parsed.type) p.type = parsed.type;
       if (parsed.collections) p.collections = parsed.collections;
+      if (Array.isArray(parsed.variants) && parsed.variants.length) p.variants = parsed.variants;
       Object.assign(p.metaCategory, parsed.metaCategory || {});
       Object.assign(p.metaProduct, parsed.metaProduct || {});
       Object.assign(p.b1, parsed.b1 || {});
       Object.assign(p.b2, parsed.b2 || {});
       Object.assign(p.seo, parsed.seo || {});
 
+      const baseName = (parsed.name || p.title.split(/[–-]/)[0] || "Produit").trim();
+      p.b1.ref = `${baseName} B1`;
+      p.b2.ref = `${baseName} B2`;
+
+      runAutoChecks(p);
       p.status = "valider";
       p.agents[0].status = "valide";
       p.agents[1].status = "valide";
-      p.agents[3].status = "valider";
       document.getElementById("decisionNote").value = "";
-      addLog(p, "Fiche générée par Gemini — en attente de validation.");
+      addLog(p, `Fiche générée (${p.checks.filter(Boolean).length}/5 règles OK) — à valider.`);
     } catch (err) {
       p.status = "refaire";
       p.agents[0].status = "refaire";
       addLog(p, `Erreur Gemini : ${err.message}`);
     } finally {
       isGenerating = false;
-      saveState();
-      renderAll();
+      saveState(); renderAll();
     }
   };
 
-  // Actions
   document.getElementById("btnApprove").onclick = () => {
     const p = getSelected(); if (!p) return;
+    runAutoChecks(p);
+    if (!p.checks.every(Boolean)) {
+      addLog(p, `Validation bloquée : contrôle ${p.checks.filter(Boolean).length}/5 incomplet.`);
+      saveState(); renderAgents(); return;
+    }
     p.status = "valide"; p.agents.forEach(a => a.status = "valide");
-    addLog(p, "Produit validé."); saveState(); renderAll();
+    addLog(p, "Produit validé (5/5 règles OK)."); saveState(); renderAll();
   };
 
   document.getElementById("btnRelaunch").onclick = () => {
@@ -1041,7 +1013,6 @@ Structure JSON attendue :
     saveState(); renderAll();
   };
 
-  // Export / Import JSON (pour basculer d'un PC à l'autre)
   document.getElementById("btnExportJson").onclick = () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -1059,7 +1030,6 @@ Structure JSON attendue :
     e.target.value = "";
   };
 
-  // API modal
   const modalApi = document.getElementById("modalApi");
   document.getElementById("btnApiModal").onclick = () => {
     document.getElementById("geminiKeyInput").value = getApiKey();
@@ -1081,12 +1051,11 @@ Structure JSON attendue :
     updateApiPill();
   };
 
-  // New product modal
   const modalNew = document.getElementById("modalNew");
   document.getElementById("btnNewProduct").onclick = () => modalNew.classList.add("open");
   document.getElementById("btnCancelNew").onclick = () => modalNew.classList.remove("open");
   document.getElementById("btnCreateNew").onclick = () => {
-    const title = document.getElementById("newTitle").value.trim() || "Nouveau luminaire";
+    const title = document.getElementById("newTitle").value.trim() || "Brouillon – à nommer";
     const price = document.getElementById("newPrice").value.trim() || "124.90";
     const collections = document.getElementById("newCollection").value.trim() || "Suspension";
     const supplierUrl = document.getElementById("newSupplier").value.trim();
@@ -1094,13 +1063,13 @@ Structure JSON attendue :
     const id = "prod_" + Date.now();
     const shortName = title.split(/[–-]/)[0].trim();
 
-    state.products.unshift({
+    const prod = {
       id, status: "cours", supplierUrl, notes, title,
       description: notes || "À générer avec Gemini...",
       category: "Suspensions lumineuses", type: "Suspension", vendor: "Maison Japandi", collections,
-      variants: [{ color: "Bois brut", price, stock: "0" }, { color: "Noyer", price, stock: "0" }],
+      variants: [{ color: "À vérifier", price, stock: "0" }],
       metaCategory: { materiel: "", finition: "", eclairage: "", style: "" },
-      metaProduct: { installation: "", alimentation: "", ampoule: "", materiau: "", dimensions: "" },
+      metaProduct: { installation: "", alimentation: "", ampoule: "", materiau: "", dimensions: "À vérifier" },
       b1: { ref: `${shortName} B1`, subject: "Matières & proportions", eyebrow: "", title: "", description: "", image: "" },
       b2: { ref: `${shortName} B2`, subject: "Mise en scène & usage", eyebrow: "", title: "", description: "", image: "" },
       images: [
@@ -1110,22 +1079,25 @@ Structure JSON attendue :
         { slot: "Image 4 — Détail matière", label: "À générer (4:5)" },
         { slot: "Image 5 — Variante", label: "À générer (4:5)" }
       ],
-      seo: { title, description: "", handle: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") },
+      seo: { title: "", description: "", handle: "" },
       checks: [false, false, false, false, false],
       agents: [
         { name: "Rédacteur fiche", role: "Titre, description, SEO", status: "cours" },
         { name: "Éditorial B1 / B2", role: "Blocs métaobjets & sujets", status: "attente" },
         { name: "Directeur visuel", role: "5 images 4:5 cohérentes", status: "attente" },
-        { name: "Contrôle qualité", role: "Checklist 5 règles", status: "attente" }
+        { name: "Contrôle qualité", role: "Checklist auto 5 règles", status: "attente" }
       ],
       logs: [{ time: nowTime(), text: "Nouvelle idée déposée." }]
-    });
+    };
+    runAutoChecks(prod);
+    state.products.unshift(prod);
     state.selectedId = id; state.activeTab = "fiche";
     saveState(); modalNew.classList.remove("open");
-    ["newTitle","newSupplier","newPrice","newCollection","newNotes"].forEach(id => document.getElementById(id).value = "");
+    ["newTitle","newSupplier","newPrice","newCollection","newNotes"].forEach(i => document.getElementById(i).value = "");
     renderAll();
   };
 
+  state.products.forEach(runAutoChecks);
   renderAll();
 </script>
 </body>
