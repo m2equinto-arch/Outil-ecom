@@ -266,6 +266,3 @@ export function createAtelierScene({ canvas, onSelectPole, onProjectPoles }) {
     },
   };
 }
-```[cite: 41, 42, 43, 44]
-
-Une fois ces fichiers mis à jour sur GitHub, fais un `Ctrl+Shift+R` / `Cmd+Shift+R` pour vérifier le parquet texturé, la bibliothèque, les plantes et les vignettes des 5 pôles.
