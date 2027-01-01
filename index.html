@@ -764,6 +764,10 @@
     const vars = isSingle
       ? [{ color: "Default Title", price: p.variants?.[0]?.price || "119.90", stock: p.variants?.[0]?.stock || "0" }]
       : rawVars;
+    
+    const cleanSeoTitle = (p.seo.title || p.title || "")
+    .replace(/\s*[-|–—]\s*maison\s+japandi\s*$/i, "")
+    .trim();
 
     const rows = vars.map((v, i) => [
       i === 0 ? p.title : "",
@@ -787,7 +791,7 @@
       i === 0 ? "TRUE" : "",
       i === 0 ? "manual" : "",
       i === 0 ? "FALSE" : "",
-      i === 0 ? p.seo.title : "",
+      i === 0 ? cleanSeoTitle : "",
       i === 0 ? p.seo.description : "",
       i === 0 ? p.metaProduct.alimentation : "",
       i === 0 ? p.metaProduct.ampoule : "",
