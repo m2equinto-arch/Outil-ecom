@@ -750,6 +750,7 @@
     "Dimensions (product.metafields.custom.dimensions)"
     ];
     const vars = p.variants?.length ? p.variants : [{ color: "Standard", price: "119.90", stock: "0" }];
+    const isSingle = vars.length <= 1;
     const rows = vars.map((v, i) => [
       handle,
       i === 0 ? p.title : "",
@@ -758,8 +759,8 @@
       i === 0 ? p.category : "",
       i === 0 ? p.type : "",
       i === 0 ? p.collections : "",
-      "Couleur",
-      v.color,
+      isSingle ? "Title" : "Couleur",
+      isSingle ? "Default Title" : v.color,
       v.price,
       v.stock || "0",
       i === 0 ? p.seo.title : "",
