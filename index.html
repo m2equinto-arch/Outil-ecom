@@ -3,984 +3,1139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atelier IA — Hub E-Commerce</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            canvas: '#F7F7F5',
-            surface: '#FFFFFF',
-            borderline: '#E5E5E0',
-            ink: '#2E2B28',
-            muted: '#736E67',
-            sand: '#D7C4A8',
-            sandlight: '#F3EDE2',
-          }
-        }
-      }
-    }
-  </script>
+  <title>Outil E-com — Maison Japandi</title>
   <style>
-    /* Barres de défilement discrètes et élégantes */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    :root {
+      --bg: #f6f4f0;
+      --panel: #ffffff;
+      --border: #e5e0d8;
+      --text: #2E2B28;
+      --muted: #6f6a63;
+      --accent: #2E2B28;
+      --sand: #d7c4a8;
+      --sand-soft: #efe7db;
+      --ok: #2f6f4e;
+      --ok-bg: #e7f3ec;
+      --warn: #9a6700;
+      --warn-bg: #fdf3d7;
+      --info: #1f5f8b;
+      --info-bg: #e6f1f8;
+      --danger: #9e2f2f;
+      --danger-bg: #fae8e8;
     }
-    ::-webkit-scrollbar-track {
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      height: 56px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sand);
+      border: 2px solid var(--text);
+    }
+    .header-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 280px 1fr 310px;
+      min-height: 0;
+    }
+
+    .col {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .col:last-child { border-right: none; }
+    .col-center { background: var(--bg); }
+
+    .col-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel);
+      flex-shrink: 0;
+    }
+    .col-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .col-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: var(--sand-soft); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #433f3b; }
+    .btn-ok {
+      background: var(--ok);
+      color: #fff;
+      border-color: var(--ok);
+    }
+    .btn-ok:hover { background: #24573d; }
+    .btn-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: #e6cf8f;
+    }
+    .btn-sm { padding: 5px 9px; font-size: 12px; }
+
+    /* Filters */
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .filter-btn {
+      text-align: left;
+      font-size: 12px;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .filter-btn.active {
+      background: var(--sand-soft);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Product cards */
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: var(--panel);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .product-card:hover { border-color: #bfb7aa; }
+    .product-card.active {
+      border-color: var(--text);
+      background: var(--sand-soft);
+    }
+    .product-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .product-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .b-cours { background: var(--info-bg); color: var(--info); }
+    .b-valider { background: var(--warn-bg); color: var(--warn); }
+    .b-valide { background: var(--ok-bg); color: var(--ok); }
+    .b-attente { background: #efede9; color: var(--muted); }
+    .b-refaire { background: var(--danger-bg); color: var(--danger); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 12px 16px 0;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--muted);
       background: transparent;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #DEDCD6;
-      border-radius: 9999px;
+    .tab.active {
+      color: var(--text);
+      border-bottom-color: var(--text);
+      font-weight: 600;
+      background: transparent;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #C9C5BC;
+
+    /* Form sections */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
     }
-    .aspect-4-5 {
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .field {
+      margin-bottom: 10px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    input, textarea, select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--text);
+    }
+    textarea { resize: vertical; min-height: 70px; line-height: 1.45; }
+
+    /* Variants */
+    .variant-row {
+      display: grid;
+      grid-template-columns: 1fr 110px 90px auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .img-slot {
       aspect-ratio: 4 / 5;
+      border: 1px dashed #bfb7aa;
+      border-radius: 8px;
+      background: #faf8f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      gap: 6px;
+    }
+    .img-slot strong { color: var(--text); font-size: 11px; }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--ok);
+    }
+
+    /* Agents */
+    .agent-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #faf8f5;
+    }
+    .agent-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .agent-role {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .log-list {
+      font-size: 11px;
+      color: var(--muted);
+      max-height: 180px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 12px;
+    }
+    .log-item { margin-bottom: 6px; line-height: 1.35; }
+    .log-item span { color: var(--text); font-weight: 600; }
+
+    /* SEO Preview */
+    .seo-preview {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #faf8f5;
+    }
+    .seo-title { color: #1a0dab; font-size: 16px; font-weight: 500; margin-bottom: 2px; }
+    .seo-url { color: #006621; font-size: 12px; margin-bottom: 4px; }
+    .seo-desc { color: #4d5156; font-size: 13px; line-height: 1.4; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 43, 40, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--panel);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 480px;
+      padding: 18px;
+    }
+    .modal h3 { margin: 0 0 12px 0; font-size: 16px; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 240px 1fr 270px; }
+    }
+    @media (max-width: 860px) {
+      body { height: auto; }
+      .layout { grid-template-columns: 1fr; }
+      .col { border-right: none; border-bottom: 1px solid var(--border); }
     }
   </style>
 </head>
-<body class="bg-canvas text-ink font-sans antialiased h-screen overflow-hidden flex flex-col">
+<body>
 
-  <!-- Barre supérieure mobile / tablette -->
-  <header class="lg:hidden bg-surface border-b border-borderline px-4 py-3 flex items-center justify-between shrink-0 z-20">
-    <div class="flex items-center gap-2.5">
-      <div class="w-7 h-7 rounded-md bg-ink text-white flex items-center justify-center text-xs font-bold tracking-tight">IA</div>
+<header>
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>Atelier E-com — Maison Japandi</span>
+  </div>
+  <div class="header-meta">Modèle Shopify verrouillé • Sauvegarde locale automatique</div>
+</header>
+
+<div class="layout">
+  <!-- GAUCHE : PRODUITS -->
+  <aside class="col">
+    <div class="col-header">
+      <span class="col-title">Produits</span>
+      <button class="btn-primary btn-sm" id="btnNewProduct">+ Nouveau</button>
+    </div>
+    <div class="col-body">
+      <div class="filters" id="filters"></div>
+      <div id="productList"></div>
+    </div>
+  </aside>
+
+  <!-- CENTRE : ATELIER -->
+  <main class="col col-center">
+    <div class="col-header">
       <div>
-        <h1 class="text-sm font-semibold leading-none">Atelier E-Commerce</h1>
-        <p class="text-[11px] text-muted mt-0.5">Pilotage des agents</p>
+        <div style="font-weight:700;font-size:15px;" id="activeProductTitle">—</div>
+        <div style="font-size:12px;color:var(--muted);" id="activeProductMeta">—</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sm" id="btnCopyShopify">Copier la fiche</button>
+        <button class="btn-sm" id="btnDeleteProduct" style="color:var(--danger);">Supprimer</button>
       </div>
     </div>
-    <div class="flex items-center gap-1.5">
-      <button onclick="setMobilePane('left')" id="mob-btn-left" class="px-2.5 py-1.5 text-xs font-medium rounded-md bg-ink text-white">Produits</button>
-      <button onclick="setMobilePane('center')" id="mob-btn-center" class="px-2.5 py-1.5 text-xs font-medium rounded-md text-muted hover:bg-canvas">Atelier</button>
-      <button onclick="setMobilePane('right')" id="mob-btn-right" class="px-2.5 py-1.5 text-xs font-medium rounded-md text-muted hover:bg-canvas">Agents</button>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="fiche">1. Fiche & Variantes</button>
+      <button class="tab" data-tab="meta">2. Champs méta</button>
+      <button class="tab" data-tab="blocs">3. Blocs B1 / B2</button>
+      <button class="tab" data-tab="visuels">4. Galerie (5 images)</button>
+      <button class="tab" data-tab="seo">5. SEO & Contrôle</button>
     </div>
-  </header>
 
-  <!-- Conteneur principal en 3 colonnes -->
-  <div class="flex-1 flex overflow-hidden relative">
+    <div class="col-body" id="workspace"></div>
+  </main>
 
-    <!-- ==================== COLONNE 1 : MENU DE GAUCHE (PRODUITS) ==================== -->
-    <aside id="pane-left" class="w-full lg:w-72 xl:w-80 bg-surface border-r border-borderline flex flex-col shrink-0 h-full">
-      <!-- En-tête Desktop -->
-      <div class="p-4 border-b border-borderline">
-        <div class="hidden lg:flex items-center justify-between mb-4">
-          <div class="flex items-center gap-2.5">
-            <div class="w-7 h-7 rounded-md bg-ink text-white flex items-center justify-center text-xs font-bold tracking-tight">IA</div>
-            <div>
-              <h1 class="text-sm font-semibold leading-none text-ink">Atelier E-Commerce</h1>
-              <p class="text-[11px] text-muted mt-1">Espace brut · Mode local</p>
-            </div>
-          </div>
-          <button onclick="resetDemoData()" title="Réinitialiser les exemples" class="text-[11px] text-muted hover:text-ink px-2 py-1 rounded border border-transparent hover:border-borderline transition">
-            Reset
-          </button>
-        </div>
+  <!-- DROITE : AGENTS & DÉCISIONS -->
+  <aside class="col">
+    <div class="col-header">
+      <span class="col-title">Agents & Décisions</span>
+    </div>
+    <div class="col-body">
+      <div id="agentList"></div>
 
-        <button onclick="openNewProductModal()" class="w-full flex items-center justify-center gap-2 bg-ink hover:bg-[#3F3B37] text-white text-sm font-medium py-2.5 px-4 rounded-lg transition shadow-sm">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-          </svg>
-          Nouveau produit
-        </button>
-      </div>
-
-      <!-- Filtres avec compteurs -->
-      <div class="px-3 pt-3 pb-2 border-b border-borderline">
-        <div class="grid grid-cols-2 gap-1.5" id="filter-buttons">
-          <!-- Injecté par JS -->
+      <div class="card" style="margin-top:12px;background:#faf8f5;">
+        <label for="decisionNote">Remarque (si relance)</label>
+        <textarea id="decisionNote" placeholder="Ex. : Mettre l'accent sur la texture du travertin dans B1..."></textarea>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          <button class="btn-ok" id="btnApprove">Valider le produit</button>
+          <button class="btn-warn" id="btnRelaunch">Relancer avec remarque</button>
         </div>
       </div>
 
-      <!-- Liste des produits -->
-      <div class="flex-1 overflow-y-auto p-3 space-y-2" id="product-list">
-        <!-- Injecté par JS -->
+      <div class="log-list" id="logList"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- MODAL NOUVEAU PRODUIT -->
+<div class="modal-backdrop" id="modalNew">
+  <div class="modal">
+    <h3>Déposer une idée de produit</h3>
+    <div class="field">
+      <label>Nom / Idée du produit</label>
+      <input id="newTitle" placeholder="Ex. : Solen – Applique murale en travertin" />
+    </div>
+    <div class="field">
+      <label>Lien fournisseur</label>
+      <input id="newSupplier" placeholder="https://..." />
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Prix de vente estimé (€)</label>
+        <input id="newPrice" type="number" step="0.01" placeholder="124.90" />
       </div>
-
-      <!-- Pied de colonne -->
-      <div class="p-3 border-t border-borderline bg-canvas/50 flex items-center justify-between text-[11px] text-muted">
-        <span class="flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          Sauvegarde auto (local)
-        </span>
-        <span id="total-count-label">3 fiches</span>
+      <div class="field">
+        <label>Collection</label>
+        <input id="newCollection" placeholder="Suspension, Cuisine..." />
       </div>
-    </aside>
-
-    <!-- ==================== COLONNE 2 : CENTRE (ATELIER PRODUIT) ==================== -->
-    <main id="pane-center" class="hidden lg:flex flex-1 flex-col bg-canvas overflow-hidden h-full min-w-0">
-      <!-- Injecté par JS selon le produit sélectionné -->
-      <div id="workshop-container" class="flex-1 flex flex-col overflow-hidden"></div>
-    </main>
-
-    <!-- ==================== COLONNE 3 : DROITE (AGENTS & DÉCISIONS) ==================== -->
-    <aside id="pane-right" class="hidden lg:flex w-full lg:w-80 xl:w-96 bg-surface border-l border-borderline flex-col shrink-0 h-full overflow-hidden">
-      <!-- En-tête -->
-      <div class="p-4 border-b border-borderline flex items-center justify-between shrink-0">
-        <div>
-          <h2 class="text-sm font-semibold text-ink">Agents & Décisions</h2>
-          <p class="text-[11px] text-muted mt-0.5">Suivi d'exécution en direct</p>
-        </div>
-        <span id="right-live-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-canvas text-muted border border-borderline">
-          Prêt
-        </span>
-      </div>
-
-      <!-- Contenu scrollable : Agents + Décisions -->
-      <div class="flex-1 overflow-y-auto p-4 space-y-5">
-        
-        <!-- Liste des 4 agents -->
-        <div>
-          <div class="flex items-center justify-between mb-2.5">
-            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-muted">Équipe assignée</h3>
-            <span class="text-[11px] text-muted">4 rôles</span>
-          </div>
-          <div id="agents-list" class="space-y-2">
-            <!-- Injecté par JS -->
-          </div>
-        </div>
-
-        <!-- Bloc de décision & remarque -->
-        <div class="pt-4 border-t border-borderline space-y-3">
-          <h3 class="text-[11px] font-semibold uppercase tracking-wider text-muted">Arbitrage humain</h3>
-          <div>
-            <label for="feedback-input" class="block text-xs font-medium text-ink mb-1.5">Remarque / consigne de correction</label>
-            <textarea
-              id="feedback-input"
-              rows="3"
-              placeholder="Ex : titre trop long, fond trop sombre sur la photo 2, vérifier les dimensions..."
-              class="w-full rounded-lg border border-borderline bg-canvas/50 focus:bg-surface focus:border-ink focus:ring-0 text-xs p-2.5 text-ink placeholder:text-muted/70 outline-none transition resize-none"
-            ></textarea>
-          </div>
-          <div class="grid grid-cols-1 gap-2">
-            <button onclick="validateCurrentProduct()" class="w-full flex items-center justify-center gap-2 bg-ink hover:bg-[#3F3B37] text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-              </svg>
-              Valider le produit
-            </button>
-            <button onclick="relaunchWithFeedback()" class="w-full flex items-center justify-center gap-2 bg-surface hover:bg-sandlight/60 text-ink border border-borderline text-xs font-semibold py-2.5 px-3 rounded-lg transition">
-              <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-              </svg>
-              Relancer avec remarque
-            </button>
-          </div>
-        </div>
-
-        <!-- Journal d'activité -->
-        <div class="pt-4 border-t border-borderline">
-          <div class="flex items-center justify-between mb-2.5">
-            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-muted">Journal d'activité</h3>
-            <span class="text-[10px] text-muted">Produit actif</span>
-          </div>
-          <div id="activity-log" class="space-y-2 max-h-56 overflow-y-auto pr-1">
-            <!-- Injecté par JS -->
-          </div>
-        </div>
-
-      </div>
-    </aside>
-
-  </div>
-
-  <!-- ==================== MODALE : NOUVEAU PRODUIT ==================== -->
-  <div id="new-product-modal" class="fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-50 hidden items-center justify-center p-4">
-    <div class="bg-surface border border-borderline rounded-xl shadow-xl w-full max-w-lg overflow-hidden">
-      <div class="px-5 py-4 border-b border-borderline flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-semibold text-ink">Déposer un nouveau produit</h2>
-          <p class="text-xs text-muted mt-0.5">Il sera ajouté dans « En cours » et confié aux agents.</p>
-        </div>
-        <button onclick="closeNewProductModal()" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-canvas transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <form id="new-product-form" onsubmit="submitNewProduct(event)" class="p-5 space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-ink mb-1">Nom ou idée du produit <span class="text-red-500">*</span></label>
-          <input required type="text" id="np-name" placeholder="Ex : Lampe à poser Papier Washi Nori" class="w-full rounded-lg border border-borderline bg-canvas/40 focus:bg-surface focus:border-ink text-sm px-3 py-2 outline-none transition" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-ink mb-1">Lien fournisseur</label>
-            <input type="url" id="np-url" placeholder="https://..." class="w-full rounded-lg border border-borderline bg-canvas/40 focus:bg-surface focus:border-ink text-sm px-3 py-2 outline-none transition" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-ink mb-1">Prix d'achat estimé (€)</label>
-            <input type="number" step="0.01" min="0" id="np-cost" placeholder="Ex : 38.50" class="w-full rounded-lg border border-borderline bg-canvas/40 focus:bg-surface focus:border-ink text-sm px-3 py-2 outline-none transition" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-ink mb-1">Notes libres & consignes</label>
-          <textarea id="np-notes" rows="3" placeholder="Ex : style Japandi chaleureux, mettre l'accent sur la lumière douce et les matériaux naturels..." class="w-full rounded-lg border border-borderline bg-canvas/40 focus:bg-surface focus:border-ink text-sm px-3 py-2 outline-none transition resize-none"></textarea>
-        </div>
-        <div class="pt-2 flex items-center justify-end gap-2">
-          <button type="button" onclick="closeNewProductModal()" class="px-4 py-2 text-xs font-medium text-muted hover:text-ink rounded-lg hover:bg-canvas transition">
-            Annuler
-          </button>
-          <button type="submit" class="px-4 py-2 text-xs font-semibold bg-ink hover:bg-[#3F3B37] text-white rounded-lg transition">
-            Créer et lancer les agents
-          </button>
-        </div>
-      </form>
+    </div>
+    <div class="field">
+      <label>Notes brutes (matériaux, dimensions, idée)</label>
+      <textarea id="newNotes" placeholder="Ex. : Pierre naturelle + noyer, 2 variantes..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button id="btnCancelNew">Annuler</button>
+      <button class="btn-primary" id="btnCreateNew">Ajouter en cours</button>
     </div>
   </div>
+</div>
 
-  <!-- Notification toast discrète -->
-  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
-    Action effectuée
-  </div>
+<script>
+  const STORAGE_KEY = "maison_japandi_atelier_v2";
 
-  <script>
-    /* ==================== DONNÉES INITIALES (UNIVERS LUMINAIRES JAPANDI) ==================== */
-    const STORAGE_KEY = 'atelier_ia_ecommerce_v1';
+  const CHECKLIST_LABELS = [
+    "Titre produit au format « Nom – Description courte »",
+    "Variantes couleur et prix vérifiés",
+    "Champs méta Catégorie & Produit complets (dimensions, ampoule, alimentation)",
+    "Blocs éditoriaux B1 et B2 renseignés (sujet, sur-titre, titre, description)",
+    "5 images produit au format 4:5 cohérentes + SEO renseigné"
+  ];
 
-    function getCurrentTime() {
-      const now = new Date();
-      return now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-    }
-
-    const DEFAULT_PRODUCTS = [
+  const DEFAULT_DATA = {
+    selectedId: "orlia",
+    filter: "all",
+    activeTab: "fiche",
+    products: [
       {
-        id: 'prod-kumo',
-        name: 'Suspension Travertin Kumo',
-        status: 'a_valider', // 'en_cours' | 'a_valider' | 'valide'
-        supplierUrl: 'https://www.alibaba.com/example-travertin-kumo',
-        costPrice: 44,
-        sellingPrice: 149,
-        notes: 'Mettre en avant la pierre naturelle taillée et le rendu lumineux chaud au-dessus d’un îlot.',
-        texts: {
-          seoTitle: 'Suspension Travertin Naturel Kumo | Luminaire Japandi Épuré',
-          shortDesc: 'Sculptée dans un bloc de travertin naturel aux nuances beiges, la suspension Kumo diffuse une lumière douce et apaisante. Sa silhouette compacte habille instantanément un îlot de cuisine, une table à manger ou un chevet.',
-          bullets: '• Travertin naturel brut aux veinages uniques\n• Lumière chaude 3000K idéale pour une ambiance Japandi\n• Câble textile tressé réglable jusqu’à 150 cm\n• Douille standard E27 compatible ampoule LED dimmable',
-          specs: 'Dimensions : Ø 18 cm × H 14 cm\nMatériaux : Travertin massif naturel, pavillon en laiton brossé\nCâble : 1,5 m (ajustable)\nAlimentation : 220-240V · Ampoule E27 non incluse (max 40W)\nPoids : 1,9 kg',
-          faq: 'Q : Chaque suspension est-elle identique ?\nR : Non, le travertin étant une pierre naturelle, chaque pièce possède un grain et des pores uniques.\n\nQ : Peut-on en aligner trois au-dessus d’un îlot ?\nR : Oui, son format compact de 18 cm est idéal pour une installation en série.'
+        id: "orlia",
+        status: "valide",
+        supplierUrl: "",
+        notes: "Produit modèle importé depuis Shopify.",
+        title: "Orlia – Suspension Japandi compacte en pierre",
+        description: "Composée d'un cylindre compact en pierre naturel surmonté d'un socle en bois, cette suspension mise sur des proportions douces et mesurées. Sa lumière chaude descend en un faisceau discret qui instaure une ambiance sereine et chaleureuse. Elle trouve facilement sa place près d'une tête de lit, en groupe au dessus d'une table à manger ou sur un bureau épuré.",
+        category: "Suspensions lumineuses",
+        type: "Suspension",
+        vendor: "Maison Japandi",
+        collections: "Pour la Cuisine, Suspension",
+        variants: [
+          { color: "Bois brut", price: "124.90", stock: "126" },
+          { color: "Noyer", price: "124.90", stock: "186" }
+        ],
+        metaCategory: {
+          materiel: "Bois, Pierre",
+          finition: "Mat",
+          eclairage: "Éclairage LED",
+          style: "Moderne, Minimaliste"
         },
-        visuals: [
-          { id: 'v1', label: 'Photo principale fond clair', rule: 'Ratio 4:5 · Fond #F7F7F5', bg: 'EAE4DA', fg: '2E2B28', text: 'KUMO+FOND+CLAIR', version: 1 },
-          { id: 'v2', label: 'Mise en ambiance îlot', rule: 'Ratio 4:5 · Lumière 3000K', bg: 'D7C4A8', fg: '2E2B28', text: 'AMBIANCE+ILOT', version: 1 },
-          { id: 'v3', label: 'Détail matière travertin', rule: 'Ratio 4:5 · Macro texture', bg: 'CFC5B6', fg: '2E2B28', text: 'DETAIL+PIERRE', version: 1 },
-          { id: 'v4', label: 'Schéma dimensions', rule: 'Ratio 4:5 · Cotes FR', bg: 'F0EEE9', fg: '2E2B28', text: 'Ø18+x+14+CM', version: 1 }
+        metaProduct: {
+          installation: "Suspension à cordon\nAssemblage requis",
+          alimentation: "220–240 V (compatible installation standard France)",
+          ampoule: "Non incluse (culot standard à prévoir)",
+          materiau: "Pierre & bois",
+          dimensions: "Diamètre : 6.5 cm\nHauteur du luminaire : 18.5 cm\nLongueur de câble : jusqu'à 170 cm (ajustable)"
+        },
+        b1: {
+          ref: "Orlia B1",
+          subject: "Matières & proportions",
+          eyebrow: "Matières & proportions",
+          title: "Un cylindre compact au grain naturel",
+          description: "Plus ramassée que Halvo, Orlia associe un travertin poreux à un socle en bois tourné pour un rendu doux et équilibré. Ses micro-aspérités et son veinage rendent chaque pièce unique, en Bois brut ou en Noyer.",
+          image: "P-10-5.jpg"
+        },
+        b2: {
+          ref: "Orlia B2",
+          subject: "Composition & usage",
+          eyebrow: "Composition & usage",
+          title: "Pensée pour les duos et les trios",
+          description: "Alignée au-dessus d'un îlot, d'une table ou posée en chevet, sa silhouette courte rythme l'espace sans alourdir la ligne de vue. Ampoule non fournie : choisissez la teinte et la compatibilité variateur adaptées à votre pièce.",
+          image: "Mise en scène trio salle à manger"
+        },
+        images: [
+          { slot: "Image 1 — Principale", label: "Suspension fond neutre" },
+          { slot: "Image 2 — Ambiance", label: "Chevet / duo chaleureux" },
+          { slot: "Image 3 — Mise en scène", label: "Trio table à manger" },
+          { slot: "Image 4 — Détail matière", label: "Gros plan travertin & bois" },
+          { slot: "Image 5 — Variante", label: "Vue Bois brut / Noyer" }
         ],
-        checks: [
-          { id: 'c1', label: "Format d'image 4:5 respecté", done: true },
-          { id: 'c2', label: 'Titre SEO entre 40 et 65 caractères', done: true },
-          { id: 'c3', label: 'Marge brute > 55%', done: true },
-          { id: 'c4', label: 'Dimensions et matériaux renseignés', done: true },
-          { id: 'c5', label: 'Ton éditorial sobre respecté', done: true }
-        ],
+        seo: {
+          title: "Orlia – Suspension Japandi compacte en pierre",
+          description: "Composée d'un cylindre compact en pierre naturel surmonté d'un socle en bois, cette suspension mise sur des proportions douces et mesurées.",
+          handle: "suspension-minimaliste-japandi-en-travertin-brut-et-noyer"
+        },
+        checks: [true, true, true, true, true],
         agents: [
-          { id: 'sourcing', name: 'Agent Sourcing & Marges', role: 'Coûts, liens & marge nette', status: 'termine' },
-          { id: 'visuels', name: 'Agent Visuels', role: 'Direction artistique & 4:5', status: 'termine' },
-          { id: 'fiche', name: 'Agent Fiche Produit', role: 'Texte SEO, specs & FAQ', status: 'termine' },
-          { id: 'qualite', name: 'Agent Contrôle Qualité', role: 'Vérification des 5 règles', status: 'en_attente' }
+          { name: "Rédacteur fiche", role: "Titre, description, SEO", status: "valide" },
+          { name: "Éditorial B1 / B2", role: "Blocs métaobjets & sujets", status: "valide" },
+          { name: "Directeur visuel", role: "5 images 4:5 cohérentes", status: "valide" },
+          { name: "Contrôle qualité", role: "Checklist 5 règles", status: "valide" }
         ],
         logs: [
-          { time: '16:12', msg: 'Dossier prêt : en attente de votre validation finale.' },
-          { time: '16:08', msg: 'Agent Fiche Produit a généré le titre SEO (57 car.).' },
-          { time: '16:04', msg: 'Agent Visuels a livré 4 aperçus au format 4:5.' },
-          { time: '15:58', msg: 'Agent Sourcing a confirmé une marge brute de 70%.' }
-        ]
-      },
-      {
-        id: 'prod-sora',
-        name: 'Plafonnier Bois & Soie Sora',
-        status: 'en_cours',
-        supplierUrl: 'https://www.alibaba.com/example-plafonnier-sora',
-        costPrice: 52,
-        sellingPrice: 159,
-        notes: 'Vérifier la hauteur exacte pour plafond standard 2m50. Photo ambiance salon calme.',
-        texts: {
-          seoTitle: 'Plafonnier Bois & Soie Sora | Lumière Diffuse',
-          shortDesc: 'Avec son cerclage en frêne clair et son diffuseur en soie textile tendue, le plafonnier Sora apporte une clarté douce et enveloppante sans éblouir.',
-          bullets: '• Structure fine en bois massif finition mate\n• Diffuseur textile façon soie pour un éclairage homogène\n• Idéal pour chambre, entrée ou salon bas de plafond',
-          specs: 'Dimensions : Ø 42 cm × H 11 cm\nMatériaux : Bois de frêne, tissu effet soie\n(En cours de vérification avec le fournisseur)',
-          faq: 'Q : Convient-il à un plafond bas ?\nR : Oui, avec seulement 11 cm de hauteur totale.'
-        },
-        visuals: [
-          { id: 'v1', label: 'Photo principale fond clair', rule: 'Ratio 4:5 · En cours', bg: 'ECEAE4', fg: '5C564E', text: 'SORA+FOND+CLAIR', version: 1 },
-          { id: 'v2', label: 'Mise en ambiance salon', rule: 'Ratio 4:5 · À affiner', bg: 'DFD5C5', fg: '2E2B28', text: 'SALON+JAPANDI', version: 1 },
-          { id: 'v3', label: 'Schéma dimensions', rule: 'Ratio 4:5 · En attente', bg: 'F4F2EE', fg: '736E67', text: 'SCHEMA+EN+COURS', version: 1 }
-        ],
-        checks: [
-          { id: 'c1', label: "Format d'image 4:5 respecté", done: true },
-          { id: 'c2', label: 'Titre SEO entre 40 et 65 caractères', done: true },
-          { id: 'c3', label: 'Marge brute > 55%', done: true },
-          { id: 'c4', label: 'Dimensions et matériaux renseignés', done: false },
-          { id: 'c5', label: 'Ton éditorial sobre respecté', done: false }
-        ],
-        agents: [
-          { id: 'sourcing', name: 'Agent Sourcing & Marges', role: 'Coûts, liens & marge nette', status: 'termine' },
-          { id: 'visuels', name: 'Agent Visuels', role: 'Direction artistique & 4:5', status: 'travaille' },
-          { id: 'fiche', name: 'Agent Fiche Produit', role: 'Texte SEO, specs & FAQ', status: 'travaille' },
-          { id: 'qualite', name: 'Agent Contrôle Qualité', role: 'Vérification des 5 règles', status: 'en_attente' }
-        ],
-        logs: [
-          { time: '17:40', msg: 'Agent Visuels ajuste la luminosité de la photo d’ambiance.' },
-          { time: '17:32', msg: 'Produit déposé dans l’atelier (coût estimé : 52 €).' }
-        ]
-      },
-      {
-        id: 'prod-wabi',
-        name: 'Applique Murale Wabi-Sabi',
-        status: 'valide',
-        supplierUrl: 'https://www.alibaba.com/example-applique-wabi',
-        costPrice: 28,
-        sellingPrice: 89,
-        notes: 'Fiche déjà approuvée, prête à être copiée vers Shopify.',
-        texts: {
-          seoTitle: 'Applique Murale Wabi-Sabi en Céramique Brute | Éclairage Doux',
-          shortDesc: 'Façonnée avec un relief organique mat, cette applique murale projette un halo lumineux rassurant sur le mur. Parfaite en duo dans un couloir ou près du lit.',
-          bullets: '• Céramique mate texturée effet pierre\n• Installation murale invisible (fixation fournie)\n• Lumière indirecte apaisante anti-éblouissement\n• Format compact facile à associer',
-          specs: 'Dimensions : L 22 cm × H 12 cm × P 8 cm\nMatériaux : Céramique artisanale finition sable\nAlimentation : Raccordement mural 220V · LED intégrée 7W (2700K)',
-          faq: 'Q : L’applique est-elle dimmable ?\nR : Oui, compatible avec un variateur mural standard.'
-        },
-        visuals: [
-          { id: 'v1', label: 'Photo principale fond clair', rule: 'Ratio 4:5 · Validé', bg: 'E8E3DA', fg: '2E2B28', text: 'WABI+PRINCIPAL', version: 1 },
-          { id: 'v2', label: 'Mise en ambiance couloir', rule: 'Ratio 4:5 · Validé', bg: 'D7C4A8', fg: '2E2B28', text: 'COULOIR+SOIR', version: 1 },
-          { id: 'v3', label: 'Détail texture céramique', rule: 'Ratio 4:5 · Validé', bg: 'D4CCC0', fg: '2E2B28', text: 'CERAMIQUE+MATE', version: 1 },
-          { id: 'v4', label: 'Schéma dimensions', rule: 'Ratio 4:5 · Validé', bg: 'EFEDE8', fg: '2E2B28', text: '22x12x8+CM', version: 1 }
-        ],
-        checks: [
-          { id: 'c1', label: "Format d'image 4:5 respecté", done: true },
-          { id: 'c2', label: 'Titre SEO entre 40 et 65 caractères', done: true },
-          { id: 'c3', label: 'Marge brute > 55%', done: true },
-          { id: 'c4', label: 'Dimensions et matériaux renseignés', done: true },
-          { id: 'c5', label: 'Ton éditorial sobre respecté', done: true }
-        ],
-        agents: [
-          { id: 'sourcing', name: 'Agent Sourcing & Marges', role: 'Coûts, liens & marge nette', status: 'termine' },
-          { id: 'visuels', name: 'Agent Visuels', role: 'Direction artistique & 4:5', status: 'termine' },
-          { id: 'fiche', name: 'Agent Fiche Produit', role: 'Texte SEO, specs & FAQ', status: 'termine' },
-          { id: 'qualite', name: 'Agent Contrôle Qualité', role: 'Vérification des 5 règles', status: 'termine' }
-        ],
-        logs: [
-          { time: '11:20', msg: 'Produit validé manuellement — prêt pour Shopify.' },
-          { time: '10:45', msg: 'Agent Contrôle Qualité : 5/5 règles validées.' }
+          { time: "Modèle", text: "Fiche référence Orlia chargée avec les champs Shopify." }
         ]
       }
+    ]
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function getSelected() {
+    return state.products.find(p => p.id === state.selectedId) || state.products[0];
+  }
+
+  function statusLabel(s) {
+    return {
+      cours: ["En cours", "b-cours"],
+      valider: ["À valider", "b-valider"],
+      valide: ["Validé", "b-valide"],
+      attente: ["En attente", "b-attente"],
+      refaire: ["À refaire", "b-refaire"]
+    }[s] || [s, "b-attente"];
+  }
+
+  function nowTime() {
+    return new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function addLog(p, text) {
+    p.logs.unshift({ time: nowTime(), text });
+  }
+
+  function renderFilters() {
+    const counts = {
+      all: state.products.length,
+      cours: state.products.filter(p => p.status === "cours").length,
+      valider: state.products.filter(p => p.status === "valider").length,
+      valide: state.products.filter(p => p.status === "valide").length
+    };
+    const items = [
+      ["all", "Tous", counts.all],
+      ["cours", "En cours", counts.cours],
+      ["valider", "À valider", counts.valider],
+      ["valide", "Validés", counts.valide]
     ];
+    document.getElementById("filters").innerHTML = items.map(([key, label, c]) => `
+      <button class="filter-btn ${state.filter === key ? "active" : ""}" data-filter="${key}">
+        <span>${label}</span><span>${c}</span>
+      </button>
+    `).join("");
 
-    /* ==================== ÉTAT DE L'APPLICATION ==================== */
-    let state = {
-      products: [],
-      selectedId: null,
-      filter: 'tous', // 'tous' | 'en_cours' | 'a_valider' | 'valide'
-      activeTab: 'textes' // 'textes' | 'visuels' | 'controle'
-    };
-
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            state.products = parsed;
-            state.selectedId = parsed[0].id;
-            return;
-          }
-        }
-      } catch (e) {
-        console.warn('Erreur de lecture localStorage', e);
-      }
-      state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-      state.selectedId = state.products[0].id;
-      saveState();
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.products));
-      } catch (e) {
-        console.warn('Erreur de sauvegarde localStorage', e);
-      }
-    }
-
-    function getSelectedProduct() {
-      return state.products.find(p => p.id === state.selectedId) || state.products[0] || null;
-    }
-
-    function resetDemoData() {
-      localStorage.removeItem(STORAGE_KEY);
-      state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-      state.selectedId = state.products[0].id;
-      state.filter = 'tous';
-      saveState();
-      renderAll();
-      showToast('Exemples réinitialisés');
-    }
-
-    /* ==================== HELPERS D'AFFICHAGE ==================== */
-    const STATUS_META = {
-      en_cours: { label: 'En cours', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
-      a_valider: { label: 'À valider', cls: 'bg-sandlight text-ink border-sand' },
-      valide: { label: 'Validé', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
-    };
-
-    const AGENT_STATUS_META = {
-      en_attente: { label: 'En attente', dot: 'bg-gray-300', cls: 'bg-gray-50 text-gray-600 border-gray-200' },
-      travaille: { label: 'Travaille', dot: 'bg-amber-500 animate-pulse', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
-      termine: { label: 'Terminé', dot: 'bg-emerald-500', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
-      a_refaire: { label: 'À refaire', dot: 'bg-red-500', cls: 'bg-red-50 text-red-700 border-red-200' }
-    };
-
-    function escapeHtml(str = '') {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2400);
-    }
-
-    /* ==================== NAVIGATION MOBILE ==================== */
-    function setMobilePane(pane) {
-      const panes = ['left', 'center', 'right'];
-      panes.forEach(p => {
-        const el = document.getElementById(`pane-${p}`);
-        const btn = document.getElementById(`mob-btn-${p}`);
-        if (p === pane) {
-          el.classList.remove('hidden');
-          el.classList.add('flex');
-          btn.className = 'px-2.5 py-1.5 text-xs font-medium rounded-md bg-ink text-white';
-        } else {
-          el.classList.add('hidden');
-          el.classList.remove('flex');
-          btn.className = 'px-2.5 py-1.5 text-xs font-medium rounded-md text-muted hover:bg-canvas';
-        }
-      });
-    }
-
-    /* ==================== RENDU GLOBAL ==================== */
-    function renderAll() {
-      renderFilters();
-      renderProductList();
-      renderWorkshop();
-      renderRightPanel();
-    }
-
-    /* ---------- COLONNE 1 : FILTRES & LISTE ---------- */
-    function renderFilters() {
-      const counts = {
-        en_cours: state.products.filter(p => p.status === 'en_cours').length,
-        a_valider: state.products.filter(p => p.status === 'a_valider').length,
-        valide: state.products.filter(p => p.status === 'valide').length,
-        tous: state.products.length
-      };
-
-      const items = [
-        { key: 'en_cours', label: 'En cours' },
-        { key: 'a_valider', label: 'À valider' },
-        { key: 'valide', label: 'Validés' },
-        { key: 'tous', label: 'Tous' }
-      ];
-
-      document.getElementById('filter-buttons').innerHTML = items.map(item => {
-        const active = state.filter === item.key;
-        return `
-          <button onclick="setFilter('${item.key}')" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
-            active
-              ? 'bg-ink text-white border-ink'
-              : 'bg-canvas/60 text-muted border-transparent hover:border-borderline hover:text-ink'
-          }">
-            <span>${item.label}</span>
-            <span class="px-1.5 py-0.5 rounded text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-surface text-muted border border-borderline'}">${counts[item.key]}</span>
-          </button>
-        `;
-      }).join('');
-
-      document.getElementById('total-count-label').textContent = `${counts.tous} fiche${counts.tous > 1 ? 's' : ''}`;
-    }
-
-    function setFilter(f) {
-      state.filter = f;
-      renderFilters();
-      renderProductList();
-    }
-
-    function selectProduct(id) {
-      state.selectedId = id;
-      renderProductList();
-      renderWorkshop();
-      renderRightPanel();
-      if (window.innerWidth < 1024) {
-        setMobilePane('center');
-      }
-    }
-
-    function renderProductList() {
-      const filtered = state.filter === 'tous'
-        ? state.products
-        : state.products.filter(p => p.status === state.filter);
-
-      const container = document.getElementById('product-list');
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 px-4 text-xs text-muted border border-dashed border-borderline rounded-lg">
-            Aucun produit dans cette catégorie.
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered.map(p => {
-        const isSelected = p.id === state.selectedId;
-        const meta = STATUS_META[p.status] || STATUS_META.en_cours;
-        const doneChecks = p.checks.filter(c => c.done).length;
-        return `
-          <button onclick="selectProduct('${p.id}')" class="w-full text-left p-3 rounded-lg border transition group ${
-            isSelected
-              ? 'bg-sandlight/50 border-ink shadow-sm'
-              : 'bg-surface border-borderline hover:border-ink/40 hover:bg-canvas/40'
-          }">
-            <div class="flex items-start justify-between gap-2 mb-1.5">
-              <span class="text-xs font-semibold text-ink leading-snug line-clamp-2">${escapeHtml(p.name)}</span>
-              <span class="shrink-0 inline-flex px-1.5 py-0.5 rounded text-[10px] font-medium border ${meta.cls}">${meta.label}</span>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-muted mt-2">
-              <span>Achat : ${Number(p.costPrice || 0).toFixed(0)} €</span>
-              <span>Contrôles ${doneChecks}/${p.checks.length}</span>
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    /* ---------- COLONNE 2 : ATELIER DU PRODUIT ---------- */
-    function setTab(tab) {
-      state.activeTab = tab;
-      renderWorkshop();
-    }
-
-    function renderWorkshop() {
-      const container = document.getElementById('workshop-container');
-      const p = getSelectedProduct();
-      if (!p) {
-        container.innerHTML = `<div class="p-8 text-sm text-muted">Sélectionnez ou ajoutez un produit pour commencer.</div>`;
-        return;
-      }
-
-      const meta = STATUS_META[p.status] || STATUS_META.en_cours;
-      const doneChecks = p.checks.filter(c => c.done).length;
-      const seoLen = (p.texts.seoTitle || '').length;
-
-      let tabContent = '';
-
-      if (state.activeTab === 'textes') {
-        tabContent = `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <p class="text-xs text-muted">Modifiez librement les champs ci-dessous : tout est sauvegardé automatiquement.</p>
-              <button onclick="copyProductSheet()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ink hover:bg-[#3F3B37] text-white text-xs font-medium transition shrink-0">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
-                </svg>
-                Copier la fiche
-              </button>
-            </div>
-
-            <div class="bg-surface border border-borderline rounded-xl p-4 space-y-4">
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <label class="text-xs font-semibold text-ink">Titre SEO</label>
-                  <span class="text-[11px] ${seoLen >= 40 && seoLen <= 65 ? 'text-emerald-700' : 'text-amber-700'}">${seoLen} caractères (cible : 40–65)</span>
-                </div>
-                <input type="text" value="${escapeHtml(p.texts.seoTitle)}" oninput="updateProductText('seoTitle', this.value)" class="w-full rounded-lg border border-borderline bg-canvas/40 focus:bg-surface focus:border-ink text-sm px-3 py-2 outline-none transition" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-ink mb-1">Description courte</label>
-                <textarea rows="3" oninput="updateProductText('shortDesc', this.value)" class="w-full rounded-lg border border-borderline bg-canvas/40 focus:bg-surface focus:border-ink text-sm px-3 py-2 outline-none transition resize-y">${escapeHtml(p.texts.shortDesc)}</textarea>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-ink mb-1">Points forts (puces)</label>
-                <textarea rows="4" oninput="updateProductText('bullets', this.value)" class="w-full rounded-lg border border-borderline bg-canvas/40 focus:bg-surface focus:border-ink text-sm px-3 py-2 outline-none transition resize-y">${escapeHtml(p.texts.bullets)}</textarea>
-              </div>
-
-              <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold text-ink mb-1">Spécifications / Dimensions</label>
-                  <textarea rows="4" oninput="updateProductText('specs', this.value)" class="w-full rounded-lg border border-borderline bg-canvas/40 focus:bg-surface focus:border-ink text-sm px-3 py-2 outline-none transition resize-y">${escapeHtml(p.texts.specs)}</textarea>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-ink mb-1">FAQ produit</label>
-                  <textarea rows="4" oninput="updateProductText('faq', this.value)" class="w-full rounded-lg border border-borderline bg-canvas/40 focus:bg-surface focus:border-ink text-sm px-3 py-2 outline-none transition resize-y">${escapeHtml(p.texts.faq)}</textarea>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (state.activeTab === 'visuels') {
-        tabContent = `
-          <div class="space-y-4">
-            <p class="text-xs text-muted">Galerie de contrôle au ratio 4:5 (format boutique Shopify). Clique sur « Régénérer » pour simuler une nouvelle proposition.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-              ${p.visuals.map(v => `
-                <div class="bg-surface border border-borderline rounded-xl overflow-hidden flex flex-col">
-                  <div class="aspect-4-5 bg-canvas relative overflow-hidden">
-                    <img
-                      src="https://placehold.co/400x500/${v.bg}/${v.fg}?text=${encodeURIComponent(v.text + (v.version > 1 ? ' v' + v.version : ''))}"
-                      onerror="this.src='https://placehold.co/400x500/E5E5E0/2E2B28?text=APERCU+4:5'"
-                      alt="${escapeHtml(v.label)}"
-                      class="w-full h-full object-cover"
-                    />
-                    <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-ink/80 text-white text-[10px] font-medium">v${v.version}</span>
-                  </div>
-                  <div class="p-3 flex-1 flex flex-col justify-between gap-2">
-                    <div>
-                      <p class="text-xs font-semibold text-ink leading-snug">${escapeHtml(v.label)}</p>
-                      <p class="text-[11px] text-muted mt-0.5">${escapeHtml(v.rule)}</p>
-                    </div>
-                    <button onclick="regenerateVisual('${v.id}')" class="w-full text-[11px] font-medium py-1.5 px-2.5 rounded-lg border border-borderline hover:border-ink hover:bg-canvas transition">
-                      Régénérer ce visuel
-                    </button>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else {
-        tabContent = `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <p class="text-xs text-muted">Règles fixes à respecter avant validation finale du produit.</p>
-              <span class="text-xs font-semibold ${doneChecks === p.checks.length ? 'text-emerald-700' : 'text-ink'}">${doneChecks} / ${p.checks.length} validées</span>
-            </div>
-            <div class="bg-surface border border-borderline rounded-xl divide-y divide-borderline overflow-hidden">
-              ${p.checks.map(c => `
-                <label class="flex items-center gap-3 p-3.5 hover:bg-canvas/50 cursor-pointer transition">
-                  <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCheck('${c.id}')" class="w-4 h-4 rounded border-borderline accent-[#2E2B28] cursor-pointer" />
-                  <span class="text-sm ${c.done ? 'text-ink font-medium' : 'text-muted'}">${escapeHtml(c.label)}</span>
-                  <span class="ml-auto text-[11px] px-2 py-0.5 rounded border ${c.done ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-canvas text-muted border-borderline'}">
-                    ${c.done ? 'OK' : 'À vérifier'}
-                  </span>
-                </label>
-              `).join('')}
-            </div>
-            ${p.notes ? `
-              <div class="bg-sandlight/50 border border-sand/60 rounded-xl p-4">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Notes initiales déposées</p>
-                <p class="text-xs text-ink leading-relaxed">${escapeHtml(p.notes)}</p>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }
-
-      container.innerHTML = `
-        <!-- En-tête produit -->
-        <div class="bg-surface border-b border-borderline px-5 py-4 shrink-0">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <h2 class="text-lg font-semibold text-ink tracking-tight truncate">${escapeHtml(p.name)}</h2>
-                <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium border ${meta.cls}">${meta.label}</span>
-              </div>
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-xs text-muted">
-                <span>Prix d'achat estimé : <strong class="text-ink">${Number(p.costPrice || 0).toFixed(2)} €</strong></span>
-                ${p.supplierUrl ? `
-                  <a href="${escapeHtml(p.supplierUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-ink underline decoration-borderline hover:decoration-ink underline-offset-2">
-                    Lien fournisseur
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                    </svg>
-                  </a>
-                ` : `<span>Aucun lien fournisseur</span>`}
-              </div>
-            </div>
-
-            ${p.status === 'en_cours' ? `
-              <button onclick="advanceAgents()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sandlight hover:bg-sand/60 text-ink border border-sand text-xs font-semibold transition shrink-0">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
-                </svg>
-                Faire avancer les agents
-              </button>
-            ` : ''}
-          </div>
-
-          <!-- Onglets de l'atelier -->
-          <div class="flex items-center gap-1 mt-4 -mb-4">
-            ${[
-              { id: 'textes', label: 'Textes' },
-              { id: 'visuels', label: `Visuels (${p.visuals.length})` },
-              { id: 'controle', label: `Contrôle (${doneChecks}/${p.checks.length})` }
-            ].map(t => `
-              <button onclick="setTab('${t.id}')" class="px-3.5 py-2 text-xs font-semibold border-b-2 transition ${
-                state.activeTab === t.id
-                  ? 'border-ink text-ink'
-                  : 'border-transparent text-muted hover:text-ink'
-              }">
-                ${t.label}
-              </button>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- Contenu scrollable de l'onglet actif -->
-        <div class="flex-1 overflow-y-auto p-5">
-          ${tabContent}
-        </div>
-      `;
-    }
-
-    /* ---------- COLONNE 3 : AGENTS & JOURNAL ---------- */
-    function renderRightPanel() {
-      const p = getSelectedProduct();
-      if (!p) return;
-
-      const workingCount = p.agents.filter(a => a.status === 'travaille').length;
-      const badge = document.getElementById('right-live-badge');
-      if (workingCount > 0) {
-        badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200';
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>${workingCount} actif${workingCount > 1 ? 's' : ''}`;
-      } else if (p.status === 'valide') {
-        badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Terminé`;
-      } else {
-        badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-canvas text-muted border border-borderline';
-        badge.textContent = 'En attente';
-      }
-
-      document.getElementById('agents-list').innerHTML = p.agents.map(a => {
-        const am = AGENT_STATUS_META[a.status] || AGENT_STATUS_META.en_attente;
-        return `
-          <div class="p-3 rounded-lg border border-borderline bg-canvas/30 flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <p class="text-xs font-semibold text-ink truncate">${escapeHtml(a.name)}</p>
-              <p class="text-[11px] text-muted mt-0.5">${escapeHtml(a.role)}</p>
-            </div>
-            <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium border ${am.cls}">
-              <span class="w-1.5 h-1.5 rounded-full ${am.dot}"></span>
-              ${am.label}
-            </span>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('activity-log').innerHTML = (p.logs || []).map(l => `
-        <div class="flex items-start gap-2 text-[11px] pb-2 border-b border-borderline/60 last:border-0">
-          <span class="text-muted font-mono shrink-0 mt-0.5">${escapeHtml(l.time)}</span>
-          <span class="text-ink leading-snug">${escapeHtml(l.msg)}</span>
-        </div>
-      `).join('');
-    }
-
-    /* ==================== INTERACTIONS & ACTIONS ==================== */
-    function updateProductText(field, value) {
-      const p = getSelectedProduct();
-      if (!p) return;
-      p.texts[field] = value;
-      saveState();
-      // Mise à jour du compteur SEO en direct sans perdre le focus
-      if (field === 'seoTitle') {
-        const len = value.length;
-        const ok = len >= 40 && len <= 65;
-        const c2 = p.checks.find(c => c.id === 'c2');
-        if (c2) c2.done = ok;
-      }
-    }
-
-    function toggleCheck(checkId) {
-      const p = getSelectedProduct();
-      if (!p) return;
-      const check = p.checks.find(c => c.id === checkId);
-      if (check) {
-        check.done = !check.done;
-        p.logs.unshift({ time: getCurrentTime(), msg: `Règle « ${check.label} » marquée ${check.done ? 'OK' : 'à vérifier'}.` });
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.onclick = () => {
+        state.filter = btn.dataset.filter;
         saveState();
         renderAll();
-      }
-    }
-
-    function regenerateVisual(visualId) {
-      const p = getSelectedProduct();
-      if (!p) return;
-      const v = p.visuals.find(item => item.id === visualId);
-      if (!v) return;
-      v.version += 1;
-      v.rule = 'Ratio 4:5 · Nouvelle proposition';
-      p.logs.unshift({ time: getCurrentTime(), msg: `Agent Visuels a régénéré « ${v.label} » (v${v.version}).` });
-      saveState();
-      renderAll();
-      showToast(`Visuel régénéré (v${v.version})`);
-    }
-
-    function advanceAgents() {
-      const p = getSelectedProduct();
-      if (!p) return;
-      p.status = 'a_valider';
-      p.agents.forEach(a => {
-        a.status = a.id === 'qualite' ? 'en_attente' : 'termine';
-      });
-      p.checks.forEach(c => { c.done = true; });
-      p.logs.unshift({ time: getCurrentTime(), msg: 'Simulation terminée : tous les agents ont livré. Produit passé en « À valider ».' });
-      saveState();
-      renderAll();
-      showToast('Agents terminés — prêt à valider');
-    }
-
-    function validateCurrentProduct() {
-      const p = getSelectedProduct();
-      if (!p) return;
-      p.status = 'valide';
-      p.checks.forEach(c => { c.done = true; });
-      p.agents.forEach(a => { a.status = 'termine'; });
-      p.logs.unshift({ time: getCurrentTime(), msg: 'Produit validé manuellement — prêt pour Shopify.' });
-      saveState();
-      renderAll();
-      showToast('Produit validé !');
-    }
-
-    function relaunchWithFeedback() {
-      const p = getSelectedProduct();
-      if (!p) return;
-      const input = document.getElementById('feedback-input');
-      const remark = input.value.trim();
-      p.status = 'en_cours';
-      p.agents.forEach(a => {
-        a.status = (a.id === 'fiche' || a.id === 'visuels') ? 'a_refaire' : 'travaille';
-      });
-      p.logs.unshift({
-        time: getCurrentTime(),
-        msg: remark ? `Relancé avec remarque : « ${remark} »` : 'Produit relancé pour nouvelle passe des agents.'
-      });
-      input.value = '';
-      saveState();
-      renderAll();
-      showToast('Relancé avec votre remarque');
-    }
-
-    function copyProductSheet() {
-      const p = getSelectedProduct();
-      if (!p) return;
-      const content = [
-        `PRODUIT : ${p.name}`,
-        `TITRE SEO : ${p.texts.seoTitle}`,
-        `\nDESCRIPTION COURTE :\n${p.texts.shortDesc}`,
-        `\nPOINTS FORTS :\n${p.texts.bullets}`,
-        `\nSPÉCIFICATIONS :\n${p.texts.specs}`,
-        `\nFAQ :\n${p.texts.faq}`
-      ].join('\n');
-
-      const textarea = document.createElement('textarea');
-      textarea.value = content;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Fiche copiée dans le presse-papiers');
-      } catch (e) {
-        showToast('Impossible de copier automatiquement');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    /* ==================== MODALE NOUVEAU PRODUIT ==================== */
-    function openNewProductModal() {
-      const modal = document.getElementById('new-product-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('np-name').focus();
-    }
-
-    function closeNewProductModal() {
-      const modal = document.getElementById('new-product-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.getElementById('new-product-form').reset();
-    }
-
-    function submitNewProduct(e) {
-      e.preventDefault();
-      const name = document.getElementById('np-name').value.trim();
-      const url = document.getElementById('np-url').value.trim();
-      const cost = parseFloat(document.getElementById('np-cost').value) || 0;
-      const notes = document.getElementById('np-notes').value.trim();
-
-      if (!name) return;
-
-      const newProd = {
-        id: 'prod-' + Date.now(),
-        name,
-        status: 'en_cours',
-        supplierUrl: url,
-        costPrice: cost,
-        sellingPrice: Math.round(cost * 3) || 0,
-        notes,
-        texts: {
-          seoTitle: `${name} | Luminaire Design Épuré`,
-          shortDesc: 'Rédaction en cours par l’Agent Fiche Produit à partir de vos notes et du lien fournisseur.',
-          bullets: '• En attente d’analyse des matériaux\n• Style épuré et lumière chaleureuse',
-          specs: 'Dimensions : En cours de collecte\nMatériaux : En cours de vérification',
-          faq: 'Q : Délai de livraison ?\nR : En cours de rédaction.'
-        },
-        visuals: [
-          { id: 'v1', label: 'Photo principale fond clair', rule: 'Ratio 4:5 · En file d’attente', bg: 'ECEAE4', fg: '5C564E', text: 'VISUEL+1', version: 1 },
-          { id: 'v2', label: 'Mise en ambiance', rule: 'Ratio 4:5 · En file d’attente', bg: 'DFD5C5', fg: '2E2B28', text: 'AMBIANCE', version: 1 },
-          { id: 'v3', label: 'Schéma dimensions', rule: 'Ratio 4:5 · En file d’attente', bg: 'F4F2EE', fg: '736E67', text: 'DIMENSIONS', version: 1 }
-        ],
-        checks: [
-          { id: 'c1', label: "Format d'image 4:5 respecté", done: false },
-          { id: 'c2', label: 'Titre SEO entre 40 et 65 caractères', done: false },
-          { id: 'c3', label: 'Marge brute > 55%', done: cost > 0 },
-          { id: 'c4', label: 'Dimensions et matériaux renseignés', done: false },
-          { id: 'c5', label: 'Ton éditorial sobre respecté', done: false }
-        ],
-        agents: [
-          { id: 'sourcing', name: 'Agent Sourcing & Marges', role: 'Coûts, liens & marge nette', status: 'travaille' },
-          { id: 'visuels', name: 'Agent Visuels', role: 'Direction artistique & 4:5', status: 'en_attente' },
-          { id: 'fiche', name: 'Agent Fiche Produit', role: 'Texte SEO, specs & FAQ', status: 'travaille' },
-          { id: 'qualite', name: 'Agent Contrôle Qualité', role: 'Vérification des 5 règles', status: 'en_attente' }
-        ],
-        logs: [
-          { time: getCurrentTime(), msg: 'Nouveau produit déposé — agents démarrés.' }
-        ]
       };
+    });
+  }
 
-      state.products.unshift(newProd);
-      state.selectedId = newProd.id;
-      state.filter = 'en_cours';
-      state.activeTab = 'textes';
-      saveState();
-      closeNewProductModal();
-      renderAll();
-      showToast('Produit ajouté dans « En cours »');
+  function renderProductList() {
+    const list = state.products.filter(p => state.filter === "all" || p.status === state.filter);
+    document.getElementById("productList").innerHTML = list.length ? list.map(p => {
+      const [label, cls] = statusLabel(p.status);
+      const price = p.variants && p.variants[0] ? `${p.variants[0].price} €` : "—";
+      return `
+        <div class="product-card ${p.id === state.selectedId ? "active" : ""}" data-id="${p.id}">
+          <div class="product-name">${escapeHtml(p.title)}</div>
+          <div class="product-sub">
+            <span class="badge ${cls}">${label}</span>
+            <span>${price}</span>
+          </div>
+        </div>
+      `;
+    }).join("") : `<div style="font-size:12px;color:var(--muted);">Aucun produit dans ce filtre.</div>`;
+
+    document.querySelectorAll(".product-card").forEach(card => {
+      card.onclick = () => {
+        state.selectedId = card.dataset.id;
+        saveState();
+        renderAll();
+      };
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function renderWorkspace() {
+    const p = getSelected();
+    if (!p) {
+      document.getElementById("activeProductTitle").textContent = "Aucun produit";
+      document.getElementById("activeProductMeta").textContent = "Cliquez sur + Nouveau pour commencer.";
+      document.getElementById("workspace").innerHTML = "";
+      return;
     }
 
-    // Initialisation au chargement
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      renderAll();
+    const [sLabel] = statusLabel(p.status);
+    document.getElementById("activeProductTitle").textContent = p.title;
+    document.getElementById("activeProductMeta").textContent = `${sLabel} • ${p.variants.length} variante(s) • ${p.category}`;
+
+    document.querySelectorAll(".tab").forEach(t => {
+      t.classList.toggle("active", t.dataset.tab === state.activeTab);
+      t.onclick = () => {
+        state.activeTab = t.dataset.tab;
+        saveState();
+        renderWorkspace();
+      };
     });
-  </script>
+
+    const ws = document.getElementById("workspace");
+
+    if (state.activeTab === "fiche") {
+      ws.innerHTML = `
+        <div class="card">
+          <div class="card-title">Informations principales</div>
+          <div class="field">
+            <label>Titre de produit</label>
+            <input data-bind="title" value="${escapeHtml(p.title)}" />
+          </div>
+          <div class="field">
+            <label>Description</label>
+            <textarea data-bind="description" style="min-height:110px;">${escapeHtml(p.description)}</textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Catégorie</label>
+              <input data-bind="category" value="${escapeHtml(p.category)}" />
+            </div>
+            <div class="field">
+              <label>Type</label>
+              <input data-bind="type" value="${escapeHtml(p.type)}" />
+            </div>
+            <div class="field">
+              <label>Fournisseur</label>
+              <input data-bind="vendor" value="${escapeHtml(p.vendor)}" />
+            </div>
+            <div class="field">
+              <label>Collections</label>
+              <input data-bind="collections" value="${escapeHtml(p.collections)}" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Variantes (Couleur / Prix / Stock)</span>
+            <button class="btn-sm" id="btnAddVariant">+ Ajouter variante</button>
+          </div>
+          ${p.variants.map((v, i) => `
+            <div class="variant-row">
+              <input data-var-idx="${i}" data-var-key="color" placeholder="Couleur" value="${escapeHtml(v.color)}" />
+              <input data-var-idx="${i}" data-var-key="price" placeholder="Prix (€)" value="${escapeHtml(v.price)}" />
+              <input data-var-idx="${i}" data-var-key="stock" placeholder="Stock" value="${escapeHtml(v.stock)}" />
+              <button class="btn-sm" data-del-var="${i}" title="Supprimer">✕</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("btnAddVariant").onclick = () => {
+        p.variants.push({ color: "Nouvelle couleur", price: "124.90", stock: "0" });
+        saveState();
+        renderWorkspace();
+      };
+      ws.querySelectorAll("[data-del-var]").forEach(btn => {
+        btn.onclick = () => {
+          p.variants.splice(Number(btn.dataset.delVar), 1);
+          saveState();
+          renderWorkspace();
+        };
+      });
+      ws.querySelectorAll("[data-var-idx]").forEach(inp => {
+        inp.oninput = () => {
+          p.variants[Number(inp.dataset.varIdx)][inp.dataset.varKey] = inp.value;
+          saveState();
+          renderProductList();
+        };
+      });
+    }
+
+    if (state.activeTab === "meta") {
+      ws.innerHTML = `
+        <div class="card">
+          <div class="card-title">Champs méta : Catégorie</div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Matériel</label>
+              <input data-mc="materiel" value="${escapeHtml(p.metaCategory.materiel)}" />
+            </div>
+            <div class="field">
+              <label>Finition</label>
+              <input data-mc="finition" value="${escapeHtml(p.metaCategory.finition)}" />
+            </div>
+            <div class="field">
+              <label>Caractéristiques d'éclairage</label>
+              <input data-mc="eclairage" value="${escapeHtml(p.metaCategory.eclairage)}" />
+            </div>
+            <div class="field">
+              <label>Style</label>
+              <input data-mc="style" value="${escapeHtml(p.metaCategory.style)}" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Champs méta de produit</div>
+          <div class="field">
+            <label>Installation</label>
+            <textarea data-mp="installation">${escapeHtml(p.metaProduct.installation)}</textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Alimentation</label>
+              <input data-mp="alimentation" value="${escapeHtml(p.metaProduct.alimentation)}" />
+            </div>
+            <div class="field">
+              <label>Ampoule</label>
+              <input data-mp="ampoule" value="${escapeHtml(p.metaProduct.ampoule)}" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Matériau</label>
+            <input data-mp="materiau" value="${escapeHtml(p.metaProduct.materiau)}" />
+          </div>
+          <div class="field">
+            <label>Dimensions</label>
+            <textarea data-mp="dimensions">${escapeHtml(p.metaProduct.dimensions)}</textarea>
+          </div>
+        </div>
+      `;
+
+      ws.querySelectorAll("[data-mc]").forEach(el => {
+        el.oninput = () => { p.metaCategory[el.dataset.mc] = el.value; saveState(); };
+      });
+      ws.querySelectorAll("[data-mp]").forEach(el => {
+        el.oninput = () => { p.metaProduct[el.dataset.mp] = el.value; saveState(); };
+      });
+    }
+
+    if (state.activeTab === "blocs") {
+      ws.innerHTML = ["b1", "b2"].map((key, idx) => `
+        <div class="card">
+          <div class="card-title">Bloc éditorial ${idx + 1} (${key.toUpperCase()})</div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Nom interne / Référence</label>
+              <input data-block="${key}" data-bkey="ref" value="${escapeHtml(p[key].ref)}" />
+            </div>
+            <div class="field">
+              <label>Sujet / Angle du bloc (guide pour l'IA)</label>
+              <input data-block="${key}" data-bkey="subject" placeholder="Ex. : Matières, Mise en scène..." value="${escapeHtml(p[key].subject)}" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Sur-titre</label>
+              <input data-block="${key}" data-bkey="eyebrow" value="${escapeHtml(p[key].eyebrow)}" />
+            </div>
+            <div class="field">
+              <label>Nom de l'image associée</label>
+              <input data-block="${key}" data-bkey="image" value="${escapeHtml(p[key].image)}" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Titre</label>
+            <input data-block="${key}" data-bkey="title" value="${escapeHtml(p[key].title)}" />
+          </div>
+          <div class="field">
+            <label>Description</label>
+            <textarea data-block="${key}" data-bkey="description">${escapeHtml(p[key].description)}</textarea>
+          </div>
+        </div>
+      `).join("");
+
+      ws.querySelectorAll("[data-block]").forEach(el => {
+        el.oninput = () => {
+          p[el.dataset.block][el.dataset.bkey] = el.value;
+          saveState();
+        };
+      });
+    }
+
+    if (state.activeTab === "visuels") {
+      ws.innerHTML = `
+        <div class="card">
+          <div class="card-title">
+            <span>Galerie produit (format 4:5)</span>
+            <button class="btn-sm" id="btnAddImgNote">Tout marquer prêt</button>
+          </div>
+          <div class="gallery-grid">
+            ${p.images.map((img, i) => `
+              <div class="img-slot">
+                <strong>${escapeHtml(img.slot)}</strong>
+                <div>${escapeHtml(img.label)}</div>
+                <input style="font-size:11px;padding:4px 6px;" data-img-idx="${i}" value="${escapeHtml(img.label)}" />
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      ws.querySelectorAll("[data-img-idx]").forEach(inp => {
+        inp.oninput = () => {
+          p.images[Number(inp.dataset.imgIdx)].label = inp.value;
+          saveState();
+        };
+      });
+      document.getElementById("btnAddImgNote").onclick = () => {
+        addLog(p, "Les 5 emplacements visuels 4:5 ont été confirmés.");
+        saveState();
+        renderAgents();
+      };
+    }
+
+    if (state.activeTab === "seo") {
+      ws.innerHTML = `
+        <div class="card">
+          <div class="card-title">Liste de moteur de recherche (SEO)</div>
+          <div class="field">
+            <label>Titre SEO</label>
+            <input data-seo="title" value="${escapeHtml(p.seo.title)}" />
+          </div>
+          <div class="field">
+            <label>Méta-description</label>
+            <textarea data-seo="description">${escapeHtml(p.seo.description)}</textarea>
+          </div>
+          <div class="field">
+            <label>URL / Handle</label>
+            <input data-seo="handle" value="${escapeHtml(p.seo.handle)}" />
+          </div>
+          <div class="seo-preview" style="margin-top:10px;">
+            <div class="seo-title" id="seoPrevTitle">${escapeHtml(p.seo.title)}</div>
+            <div class="seo-url" id="seoPrevUrl">https://maisonjapandi.fr/products/${escapeHtml(p.seo.handle)}</div>
+            <div class="seo-desc" id="seoPrevDesc">${escapeHtml(p.seo.description)}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Contrôle qualité (5 règles)</div>
+          ${CHECKLIST_LABELS.map((label, i) => `
+            <label class="check-item" style="text-transform:none;font-weight:400;color:var(--text);">
+              <input type="checkbox" data-check="${i}" ${p.checks[i] ? "checked" : ""} />
+              <span>${label}</span>
+            </label>
+          `).join("")}
+        </div>
+      `;
+
+      ws.querySelectorAll("[data-seo]").forEach(el => {
+        el.oninput = () => {
+          p.seo[el.dataset.seo] = el.value;
+          saveState();
+          document.getElementById("seoPrevTitle").textContent = p.seo.title;
+          document.getElementById("seoPrevUrl").textContent = `https://maisonjapandi.fr/products/${p.seo.handle}`;
+          document.getElementById("seoPrevDesc").textContent = p.seo.description;
+        };
+      });
+      ws.querySelectorAll("[data-check]").forEach(cb => {
+        cb.onchange = () => {
+          p.checks[Number(cb.dataset.check)] = cb.checked;
+          saveState();
+        };
+      });
+    }
+
+    // Bind general fields
+    ws.querySelectorAll("[data-bind]").forEach(el => {
+      el.oninput = () => {
+        p[el.dataset.bind] = el.value;
+        saveState();
+        document.getElementById("activeProductTitle").textContent = p.title;
+        renderProductList();
+      };
+    });
+  }
+
+  function renderAgents() {
+    const p = getSelected();
+    if (!p) {
+      document.getElementById("agentList").innerHTML = "";
+      document.getElementById("logList").innerHTML = "";
+      return;
+    }
+
+    document.getElementById("agentList").innerHTML = p.agents.map(a => {
+      const [label, cls] = statusLabel(a.status);
+      return `
+        <div class="agent-card">
+          <div class="agent-top">
+            <span>${escapeHtml(a.name)}</span>
+            <span class="badge ${cls}">${label}</span>
+          </div>
+          <div class="agent-role">${escapeHtml(a.role)}</div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("logList").innerHTML = p.logs.map(l => `
+      <div class="log-item"><span>${escapeHtml(l.time)}</span> — ${escapeHtml(l.text)}</div>
+    `).join("");
+  }
+
+  function renderAll() {
+    renderFilters();
+    renderProductList();
+    renderWorkspace();
+    renderAgents();
+  }
+
+  // Actions
+  document.getElementById("btnApprove").onclick = () => {
+    const p = getSelected();
+    if (!p) return;
+    p.status = "valide";
+    p.agents.forEach(a => a.status = "valide");
+    addLog(p, "Produit validé manuellement — prêt pour Shopify.");
+    saveState();
+    renderAll();
+  };
+
+  document.getElementById("btnRelaunch").onclick = () => {
+    const p = getSelected();
+    if (!p) return;
+    const note = document.getElementById("decisionNote").value.trim() || "Ajustements demandés.";
+    p.status = "cours";
+    p.agents.forEach(a => a.status = "refaire");
+    addLog(p, `Relance demandée : « ${note} »`);
+    document.getElementById("decisionNote").value = "";
+    saveState();
+    renderAll();
+  };
+
+  document.getElementById("btnCopyShopify").onclick = () => {
+    const p = getSelected();
+    if (!p) return;
+    const text = [
+      `TITRE: ${p.title}`,
+      `DESCRIPTION:\n${p.description}`,
+      `CATÉGORIE: ${p.category} | TYPE: ${p.type} | COLLECTIONS: ${p.collections}`,
+      `VARIANTES: ${p.variants.map(v => `${v.color} (${v.price} €)`).join(" / ")}`,
+      `\nCHAMPS MÉTA CATÉGORIE:\n- Matériel: ${p.metaCategory.materiel}\n- Finition: ${p.metaCategory.finition}\n- Éclairage: ${p.metaCategory.eclairage}\n- Style: ${p.metaCategory.style}`,
+      `\nCHAMPS MÉTA PRODUIT:\n- Installation: ${p.metaProduct.installation}\n- Alimentation: ${p.metaProduct.alimentation}\n- Ampoule: ${p.metaProduct.ampoule}\n- Matériau: ${p.metaProduct.materiau}\n- Dimensions:\n${p.metaProduct.dimensions}`,
+      `\nBLOC B1 (${p.b1.subject}):\n- ${p.b1.eyebrow}\n- ${p.b1.title}\n- ${p.b1.description}`,
+      `\nBLOC B2 (${p.b2.subject}):\n- ${p.b2.eyebrow}\n- ${p.b2.title}\n- ${p.b2.description}`,
+      `\nSEO:\n- Titre: ${p.seo.title}\n- Description: ${p.seo.description}\n- Handle: ${p.seo.handle}`
+    ].join("\n");
+    navigator.clipboard.writeText(text);
+    addLog(p, "Fiche complète copiée dans le presse-papiers.");
+    saveState();
+    renderAgents();
+  };
+
+  document.getElementById("btnDeleteProduct").onclick = () => {
+    const p = getSelected();
+    if (!p) return;
+    state.products = state.products.filter(x => x.id !== p.id);
+    state.selectedId = state.products[0]?.id || null;
+    saveState();
+    renderAll();
+  };
+
+  // Modal
+  const modal = document.getElementById("modalNew");
+  document.getElementById("btnNewProduct").onclick = () => modal.classList.add("open");
+  document.getElementById("btnCancelNew").onclick = () => modal.classList.remove("open");
+  document.getElementById("btnCreateNew").onclick = () => {
+    const title = document.getElementById("newTitle").value.trim() || "Nouveau luminaire";
+    const price = document.getElementById("newPrice").value.trim() || "124.90";
+    const collections = document.getElementById("newCollection").value.trim() || "Suspension";
+    const supplierUrl = document.getElementById("newSupplier").value.trim();
+    const notes = document.getElementById("newNotes").value.trim();
+    const id = "prod_" + Date.now();
+    const shortName = title.split(/[–-]/)[0].trim();
+
+    state.products.unshift({
+      id,
+      status: "cours",
+      supplierUrl,
+      notes,
+      title,
+      description: notes || "À rédiger par l'agent...",
+      category: "Suspensions lumineuses",
+      type: "Suspension",
+      vendor: "Maison Japandi",
+      collections,
+      variants: [
+        { color: "Bois brut", price, stock: "0" },
+        { color: "Noyer", price, stock: "0" }
+      ],
+      metaCategory: { materiel: "Bois, Pierre", finition: "Mat", eclairage: "Éclairage LED", style: "Moderne, Minimaliste" },
+      metaProduct: {
+        installation: "Suspension à cordon\nAssemblage requis",
+        alimentation: "220–240 V (compatible installation standard France)",
+        ampoule: "Non incluse (culot standard à prévoir)",
+        materiau: "",
+        dimensions: ""
+      },
+      b1: { ref: `${shortName} B1`, subject: "Matières & proportions", eyebrow: "Matières & proportions", title: "", description: "", image: "" },
+      b2: { ref: `${shortName} B2`, subject: "Mise en scène & usage", eyebrow: "Composition & usage", title: "", description: "", image: "" },
+      images: [
+        { slot: "Image 1 — Principale", label: "À générer (4:5)" },
+        { slot: "Image 2 — Ambiance", label: "À générer (4:5)" },
+        { slot: "Image 3 — Mise en scène", label: "À générer (4:5)" },
+        { slot: "Image 4 — Détail matière", label: "À générer (4:5)" },
+        { slot: "Image 5 — Variante", label: "À générer (4:5)" }
+      ],
+      seo: { title, description: "", handle: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") },
+      checks: [false, false, false, false, false],
+      agents: [
+        { name: "Rédacteur fiche", role: "Titre, description, SEO", status: "cours" },
+        { name: "Éditorial B1 / B2", role: "Blocs métaobjets & sujets", status: "attente" },
+        { name: "Directeur visuel", role: "5 images 4:5 cohérentes", status: "attente" },
+        { name: "Contrôle qualité", role: "Checklist 5 règles", status: "attente" }
+      ],
+      logs: [{ time: nowTime(), text: "Nouvelle idée déposée." }]
+    });
+
+    state.selectedId = id;
+    state.activeTab = "fiche";
+    saveState();
+    modal.classList.remove("open");
+    document.getElementById("newTitle").value = "";
+    document.getElementById("newSupplier").value = "";
+    document.getElementById("newPrice").value = "";
+    document.getElementById("newCollection").value = "";
+    document.getElementById("newNotes").value = "";
+    renderAll();
+  };
+
+  renderAll();
+</script>
 </body>
 </html>
