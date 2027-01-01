@@ -737,53 +737,98 @@
   document.getElementById("btnExportCsv").onclick = () => {
     const p = getSelected(); if (!p) return;
     normalizeMetaDefaults(p);
+
     const handle = slugify(p.seo.handle || p.title);
+    const baseName = slugify(p.title.split(/[–-]/)[0] || handle);
     const bodyHtml = `<p>${escapeHtml(p.description)}</p>`;
+    const fullCategory = p.category.includes(">")
+      ? p.category
+      : `Maison et jardin > Éclairage > Appareils d’éclairage > ${p.category || "Suspensions lumineuses"}`;
+
     const headers = [
-    "Handle", "Title", "Body (HTML)", "Vendor", "Product Category", "Type", "Tags",
-    "Option1 Name", "Option1 Value", "Variant Price", "Variant Inventory Qty",
-    "SEO Title", "SEO Description",
-    "Installation (product.metafields.custom.installation)",
-    "Alimentation (product.metafields.custom.alimentation)",
-    "Ampoule (product.metafields.custom.ampoule)",
-    "Matériau (product.metafields.custom.materiau)",
-    "Dimensions (product.metafields.custom.dimensions)"
+      "Handle", "Title", "Body (HTML)", "Vendor", "Product Category", "Type", "Tags",
+      "Published", "Option1 Name", "Option1 Value", "Variant Grams",
+      "Variant Inventory Tracker", "Variant Inventory Qty", "Variant Inventory Policy",
+      "Variant Fulfillment Service", "Variant Price", "Variant Requires Shipping",
+      "Variant Taxable", "Gift Card", "SEO Title", "SEO Description",
+      "Alimentation (product.metafields.custom.alimentation)",
+      "Ampoule (product.metafields.custom.ampoule)",
+      "Bloc éditorial 1 (product.metafields.custom.bloc_editorial_1)",
+      "Bloc éditorial 2 (product.metafields.custom.bloc_editorial_2)",
+      "Dimensions (product.metafields.custom.dimensions)",
+      "Installation (product.metafields.custom.installation)",
+      "Matériau (product.metafields.custom.materiau)",
+      "Finition (product.metafields.shopify.finish)",
+      "Caractéristiques d’éclairage (product.metafields.shopify.lighting-features)",
+      "Matériel (product.metafields.shopify.material)",
+      "Style (product.metafields.shopify.style)",
+      "Status"
     ];
-    const vars = p.variants?.length ? p.variants : [{ color: "Standard", price: "119.90", stock: "0" }];
-    const isSingle = vars.length <= 1;
+
+    const rawVars = (p.variants || []).filter(v => v.color && v.color.toLowerCase() !== "à vérifier");
+    const isSingle = rawVars.length <= 1;
+    const vars = isSingle ? [{ color: "Default Title", price: p.variants?.[0]?.price || "119.90", stock: p.variants?.[0]?.stock || "0" }] : rawVars;
+
+    const toShopifyMaterial = (s) => String(s || "")
+      .toLowerCase()
+      .replace(/travertin|marbre|pierre/g, "pierre")
+      .replace(/bois|noyer|chêne/g, "bois")
+      .split(/[,;/]+/).map(x => x.trim()).filter(Boolean)
+      .filter((v, i, a) => a.indexOf(v) === i).join("; ");
+
+    const toShopifyStyle = (s) => String(s || "")
+      .toLowerCase()
+      .replace(/japandi/g, "minimaliste; moderne")
+      .split(/[,;/]+/).map(x => x.trim()).filter(Boolean)
+      .filter((v, i, a) => a.indexOf(v) === i).join("; ");
+
     const rows = vars.map((v, i) => [
       handle,
       i === 0 ? p.title : "",
       i === 0 ? bodyHtml : "",
       i === 0 ? p.vendor : "",
-      i === 0 ? p.category : "",
+      i === 0 ? fullCategory : "",
       i === 0 ? p.type : "",
       i === 0 ? p.collections : "",
+      i === 0 ? "TRUE" : "",
       isSingle ? "Title" : "Couleur",
       isSingle ? "Default Title" : v.color,
-      v.price,
+      i === 0 ? "0" : "",
+      i === 0 ? "shopify" : "",
       v.stock || "0",
+      i === 0 ? "deny" : "",
+      i === 0 ? "manual" : "",
+      v.price,
+      i === 0 ? "TRUE" : "",
+      i === 0 ? "TRUE" : "",
+      i === 0 ? "FALSE" : "",
       i === 0 ? p.seo.title : "",
       i === 0 ? p.seo.description : "",
-      i === 0 ? p.metaProduct.installation.replace(/\n/g, " / ") : "",
       i === 0 ? p.metaProduct.alimentation : "",
       i === 0 ? p.metaProduct.ampoule : "",
+      i === 0 ? `${baseName}-b-1` : "",
+      i === 0 ? `${baseName}-b-2` : "",
+      i === 0 ? p.metaProduct.dimensions : "",
+      i === 0 ? p.metaProduct.installation : "",
       i === 0 ? p.metaProduct.materiau : "",
-      i === 0 ? p.metaProduct.dimensions.replace(/\n/g, " / ") : "",
-      i === 0 ? p.b1.eyebrow : "",
-      i === 0 ? p.b1.title : "",
-      i === 0 ? p.b1.description : "",
-      i === 0 ? p.b2.eyebrow : "",
-      i === 0 ? p.b2.title : "",
-      i === 0 ? p.b2.description : ""
+      i === 0 ? slugify(p.metaCategory.finition || "mat") : "",
+      i === 0 ? "eclairage-led" : "",
+      i === 0 ? toShopifyMaterial(p.metaCategory.materiel || p.metaProduct.materiau) : "",
+      i === 0 ? toShopifyStyle(p.metaCategory.style || "minimaliste; moderne") : "",
+      i === 0 ? "draft" : ""
     ]);
-    const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(csvEscape).join(";")).join("\n");
+
+    const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(csvEscape).join(",")).join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = `${handle || "produit"}-shopify.csv`; a.click();
+    a.href = url;
+    a.download = `${handle || "produit"}-shopify.csv`;
+    a.click();
     URL.revokeObjectURL(url);
-    addLog(p, "Export CSV Shopify généré."); saveState(); renderAgents();
+    addLog(p, "Export CSV Shopify (format Valia) généré.");
+    saveState();
+    renderAgents();
   };
 
   document.getElementById("btnGenerateGemini").onclick = async () => {
