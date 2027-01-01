@@ -172,6 +172,25 @@
     .form-group label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
     .form-group input, .form-group textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border-color); border-radius: 6px; font-family: var(--font-sans); font-size: 12.5px; background: #faf8f5; }
     .form-group textarea { min-height: 76px; resize: vertical; }
+    .pole-chip {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 6px 18px rgba(44, 40, 37, 0.12);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-dark);
+    white-space: nowrap;
+    cursor: pointer;
+    }
+    .pole-chip i { width: 8px; height: 8px; border-radius: 50%; display: block; font-style: normal; }
   </style>
 </head>
 <body>
@@ -241,6 +260,7 @@
         <button class="ctrl-btn" id="btnToggleLights" type="button">Mode : Auto</button>
       </div>
       <canvas id="sceneCanvas"></canvas>
+      <div id="poleLabels" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:8;"></div>
       <div class="hud-pill">
         <span style="width:7px;height:7px;border-radius:50%;background:var(--success);"></span>
         <span>Cliquez sur un bureau</span>
@@ -612,9 +632,21 @@
       addLog(`CSV exporté (${p.seo.handle}-shopify.csv).`);
     });
 
+    const poleLabels = document.getElementById('poleLabels');
     const atelier = createAtelierScene({
       canvas: document.getElementById('sceneCanvas'),
       onSelectPole: (poleId) => openPoloDrawer(poleId),
+      onProjectPoles: (items) => {
+        poleLabels.innerHTML = items
+          .filter((it) => it.visible)
+          .map(
+            (it) => `<button type="button" class="pole-chip" data-pole="${it.id}" style="left:${it.x.toFixed(1)}px;top:${it.y.toFixed(1)}px;"><i style="background:${it.color}"></i>${it.label}</button>`
+          )
+          .join('');
+        poleLabels.querySelectorAll('.pole-chip').forEach((btn) => {
+          btn.onclick = () => openPoloDrawer(Number(btn.dataset.pole));
+        });
+      },
     });
 
     document.getElementById('btnZoomIn').onclick = () => atelier.zoomBy(0.85);
