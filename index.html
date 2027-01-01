@@ -185,13 +185,18 @@
     </div>
 
     <div class="side-section">
-      <label class="side-label" for="geminiApiKey">Clé API Gemini</label>
-      <input id="geminiApiKey" class="input-compact" type="password" placeholder="AIza..." autocomplete="off" />
-      <button id="btnGenerateAi" class="btn btn-secondary" type="button">
-        <i data-lucide="sparkles"></i>
-        Générer la fiche IA
-      </button>
-    </div>
+  <button id="btnToggleApiKey" class="btn btn-outline" type="button">
+    <i data-lucide="key-round"></i>
+    Clé API Gemini
+  </button>
+  <div id="apiKeyBox" style="display:none; flex-direction:column; gap:8px; margin-top:4px;">
+    <input id="geminiApiKey" class="input-compact" type="password" placeholder="Coller la clé AIza..." autocomplete="off" />
+    <button id="btnGenerateAi" class="btn btn-secondary" type="button">
+      <i data-lucide="sparkles"></i>
+      Générer la fiche IA
+    </button>
+  </div>
+</div>
 
     <div class="side-section">
       <label class="side-label" for="productSelector">Produit actif</label>
@@ -331,6 +336,13 @@
   </div>
 
   <script type="module">
+    
+    const apiKeyBox = document.getElementById('apiKeyBox');
+    document.getElementById('btnToggleApiKey').addEventListener('click', () => {
+    const isOpen = apiKeyBox.style.display === 'flex';
+    apiKeyBox.style.display = isOpen ? 'none' : 'flex';
+    });
+    
     import { createAtelierScene } from './scene/atelier-scene.js';
 
     lucide.createIcons();
