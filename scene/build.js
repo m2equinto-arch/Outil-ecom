@@ -3,8 +3,23 @@ import { COLORS, FLOOR_TOP } from './config.js';
 
 const _mats = new Map();
 
-export function mat(color, { rough = 0.82, metal = 0.0, emissive = 0x000000, emissiveIntensity = 0 } = {}) {
-  const key = `${color}-${rough}-${metal}-${emissive}-${emissiveIntensity}`;
+export function mat(color, opts = {}) {
+  const {
+    rough = 0.82,
+    metal = 0.0,
+    emissive = 0x000000,
+    emissiveIntensity = 0,
+    map = null,
+    bumpMap = null,
+    bumpScale = 0.02,
+    side = THREE.FrontSide,
+  } = opts;
+
+  const key = [
+    color, rough, metal, emissive, emissiveIntensity,
+    map?.uuid || '', bumpMap?.uuid || '', bumpScale, side,
+  ].join('|');
+
   if (_mats.has(key)) return _mats.get(key);
   const m = new THREE.MeshStandardMaterial({
     color,
@@ -12,6 +27,10 @@ export function mat(color, { rough = 0.82, metal = 0.0, emissive = 0x000000, emi
     metalness: metal,
     emissive,
     emissiveIntensity,
+    map,
+    bumpMap,
+    bumpScale,
+    side,
   });
   _mats.set(key, m);
   return m;
@@ -55,7 +74,7 @@ export function disposeSubtree(root) {
     for (const m of mats) {
       if (!m) continue;
       disposables.add(m);
-      for (const k of ['map', 'emissiveMap', 'roughnessMap', 'normalMap']) {
+      for (const k of ['map', 'emissiveMap', 'roughnessMap', 'bumpMap', 'normalMap']) {
         if (m[k]) disposables.add(m[k]);
       }
     }
