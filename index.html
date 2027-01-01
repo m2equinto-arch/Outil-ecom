@@ -1,15 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atelier E-com — Maison Japandi</title>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.170.0",
+        "three/addons/": "https://esm.sh/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
   <style>
     :root {
       --bg-atelier: #f5f2eb;
@@ -21,28 +27,20 @@
       --accent-hover: #c4b093;
       --accent-dark: #8c765c;
       --success: #638a6a;
-      --success-light: #e8f0e9;
-      --warning: #cc8949;
-      --warning-light: #fbf0e4;
-      --info: #5c849c;
-      --info-light: #e7f1f7;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-serif: 'Cinzel', Georgia, serif;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font-sans);
-      background-color: var(--bg-atelier);
+      background: var(--bg-atelier);
       color: var(--text-dark);
-      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       display: flex;
     }
-
-    /* Sidebar gauche */
     .sidebar {
-      width: 260px;
+      width: 280px;
       background: var(--bg-panel);
       border-right: 1px solid var(--border-color);
       display: flex;
@@ -51,7 +49,7 @@
       z-index: 10;
     }
     .brand {
-      padding: 24px;
+      padding: 20px;
       border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
@@ -59,1355 +57,565 @@
     }
     .brand h1 {
       font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    .brand-sub {
-      font-size: 10px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .nav-menu {
-      padding: 16px 12px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 8px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .nav-item:hover, .nav-item.active {
-      background: var(--bg-atelier);
-      color: var(--text-dark);
-    }
-    .nav-item.active {
-      font-weight: 600;
-      border-left: 3px solid var(--accent-dark);
-    }
-
-    /* Sélecteur de produit */
-    .product-select-box {
-      padding: 16px;
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-    .product-select-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-    .product-dropdown {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background: #faf8f5;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    /* Actions de la sidebar */
-    .sidebar-actions {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s;
-      width: 100%;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #3d3428;
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-dark);
-    }
-    .btn-outline:hover {
-      background: #faf8f5;
-    }
-
-    /* Zone principale */
-    .main-container {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      position: relative;
-    }
-
-    /* Barre supérieure */
-    .topbar {
-      height: 64px;
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      z-index: 5;
-    }
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 20px;
-    }
-    .status-active {
-      background: #e8f5e9;
-      color: #2e7d32;
-    }
-
-    /* Contenus des onglets */
-    .tab-content {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      display: none;
-    }
-    .tab-content.active {
-      display: flex;
-    }
-
-    /* Vue Atelier Isométrique */
-    .atelier-view {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      cursor: grab;
-    }
-    .atelier-view:active {
-      cursor: grabbing;
-    }
-    .viewport {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-origin: 0 0;
-    }
-    .isometric-bg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-      user-select: none;
-    }
-    /* Fallback si l'image manque */
-    .atelier-fallback {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: radial-gradient(circle at center, #fbfaf7 0%, #ebe5d8 100%);
-      z-index: -1;
-    }
-
-    /* Hotspots interactifs sur les bureaux */
-    .hotspot {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      cursor: pointer;
-      z-index: 10;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    .hotspot-tag {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-color);
-      padding: 8px 14px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 24px rgba(61, 52, 40, 0.12);
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-    .hotspot:hover .hotspot-tag {
-      transform: translateY(-4px) scale(1.05);
-      border-color: var(--accent-dark);
-      box-shadow: 0 12px 28px rgba(61, 52, 40, 0.18);
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-    .dot-1 { background: #638a6a; }
-    .dot-2 { background: #cc8949; }
-    .dot-3 { background: #5c849c; }
-    .dot-4 { background: #9c6c5c; }
-    .dot-5 { background: #7b5c9c; }
-
-    /* Commandes de zoom */
-    .controls-overlay {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      display: flex;
-      gap: 4px;
-      padding: 4px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      z-index: 10;
-    }
-    .ctrl-btn {
-      width: 32px;
-      height: 32px;
-      border: none;
-      background: transparent;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-dark);
-      transition: background 0.2s;
-    }
-    .ctrl-btn:hover { background: #f5f2eb; }
-
-    /* Vue Aperçu Shopify */
-    .shopify-preview-view {
-      flex: 1;
-      overflow-y: auto;
-      background: #faf9f6;
-      padding: 40px;
-    }
-    .shop-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid #eee;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-    }
-
-    /* Grille produit (2 colonnes) */
-    .shop-product-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 40px;
-      padding: 40px;
-      border-bottom: 1px solid #eee;
-    }
-
-    /* Galerie 2x2 photos 4:5 neutres */
-    .shop-gallery-2x2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .shop-img-placeholder {
-      aspect-ratio: 4/5;
-      background: #fbfbf9;
-      border: 1px dashed #ddd;
-      border-radius: 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: #999;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 16px;
-      text-align: center;
-    }
-    .shop-img-placeholder i { opacity: 0.5; }
-
-    /* Colonne infos Shopify */
-    .shop-product-info {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .shop-brand-name {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: #8c8276;
-    }
-    .shop-product-title {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 500;
-      line-height: 1.3;
-      color: #1a1816;
-    }
-    .shop-price {
-      font-size: 20px;
-      font-weight: 400;
-      color: #2c2825;
-    }
-    .shop-description {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #555;
-    }
-    .shop-variants-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .shop-pill {
-      border: 1px solid #ddd;
-      padding: 8px 16px;
-      font-size: 13px;
-      background: #fff;
-      cursor: pointer;
-    }
-    .shop-pill.active {
-      border-color: #222;
-      background: #1a1816;
-      color: #fff;
-    }
-    .shop-qty-atc {
-      display: flex;
-      gap: 12px;
-      margin-top: 10px;
-    }
-    .shop-qty {
-      display: flex;
-      align-items: center;
-      border: 1px solid #ccc;
-      padding: 0 12px;
-      gap: 14px;
-      font-size: 14px;
-    }
-    .shop-atc-btn {
-      flex: 1;
-      background: #d7c4a8;
-      border: none;
-      color: #3d3428;
-      padding: 14px;
-      font-weight: 600;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    /* Section Dimensions & caractéristiques */
-    .shop-specs-section {
-      padding: 50px 40px;
-      background: #faf8f5;
-      border-bottom: 1px solid #eee;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 40px;
-    }
-    .shop-specs-left h3 {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-    .shop-specs-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .shop-specs-table tr {
-      border-bottom: 1px solid #e8e4dc;
-    }
-    .shop-specs-table td {
-      padding: 14px 0;
-      font-size: 14px;
-    }
-    .shop-specs-table td:first-child {
-      font-weight: 500;
-      color: #736c65;
-      width: 35%;
-    }
-
-    /* Blocs éditoriaux B1 et B2 alternés */
-    .shop-editorial-block {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-    }
-    .shop-editorial-img {
-      aspect-ratio: 4/5;
-      background: #fcfbfa;
-      border-right: 1px solid #eee;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: #999;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .shop-editorial-content {
-      padding: 60px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .shop-editorial-eyebrow {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: #8c8276;
-    }
-    .shop-editorial-title {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-weight: 500;
-      color: #1a1816;
-      line-height: 1.4;
-    }
-    .shop-editorial-desc {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #555;
-    }
-
-    /* Panneau latéral droit : Pôles et Journal */
-    .right-sidebar {
-      width: 320px;
-      background: var(--bg-panel);
-      border-left: 1px solid var(--border-color);
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-      z-index: 10;
-    }
-    .poles-container {
-      padding: 20px;
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .section-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-    .pole-card {
-      background: #faf8f5;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 14px;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .pole-card:hover {
-      border-color: var(--accent-dark);
-      transform: translateY(-2px);
-    }
-    .pole-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .pole-name {
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .badge-status {
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 12px;
-      text-transform: uppercase;
-    }
-    .badge-ok { background: #e8f5e9; color: #2e7d32; }
-    .badge-todo { background: #fff3e0; color: #e65100; }
-
-    /* Journal d'activité */
-    .journal-box {
-      border-top: 1px solid var(--border-color);
-      padding: 16px;
-      height: 180px;
-      display: flex;
-      flex-direction: column;
-    }
-    .journal-list {
-      flex: 1;
-      overflow-y: auto;
-      font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      color: var(--text-muted);
-    }
-    .journal-item {
-      display: flex;
-      gap: 6px;
-    }
-    .journal-time { font-weight: 600; color: var(--text-dark); }
-
-    /* Tiroir coulissant d'édition (Drawer) */
-    .drawer {
-      position: absolute;
-      top: 0;
-      right: -420px;
-      width: 420px;
-      height: 100%;
-      background: var(--bg-panel);
-      box-shadow: -10px 0 30px rgba(0,0,0,0.1);
-      z-index: 100;
-      transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex;
-      flex-direction: column;
-      border-left: 1px solid var(--border-color);
-    }
-    .drawer.open {
-      right: 0;
-    }
-    .drawer-header {
-      padding: 20px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .drawer-title {
       font-size: 15px;
-      font-weight: 600;
-    }
-    .close-btn {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-    .drawer-body {
-      padding: 20px;
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .form-group label {
-      font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
     }
-    .form-group input, .form-group textarea, .form-group select {
+    .brand-sub { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .side-section { padding: 14px 16px; border-bottom: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 8px; }
+    .side-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .input-compact, .product-dropdown {
       width: 100%;
-      padding: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
       border: 1px solid var(--border-color);
-      border-radius: 6px;
-      font-family: var(--font-sans);
-      font-size: 13px;
       background: #faf8f5;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--text-dark);
     }
-    .form-group textarea {
-      resize: vertical;
-      min-height: 80px;
+    .nav-menu { padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 8px;
+      color: var(--text-muted); font-size: 13.5px; font-weight: 500;
+      cursor: pointer; border: 0; background: transparent; text-align: left;
     }
-    /* Fond fondu + contrôles propres */
-    .atelier-view {
-      background: radial-gradient(circle at 52% 48%, #f8f5ef 0%, #efe9de 100%);
+    .nav-item.active, .nav-item:hover { background: var(--bg-atelier); color: var(--text-dark); }
+    .nav-item.active { font-weight: 600; border-left: 3px solid var(--accent-dark); }
+    .sidebar-actions { margin-top: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border-color); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; width: 100%;
     }
-    .viewport {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      will-change: transform;
+    .btn-primary { background: var(--accent); color: #3d3428; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: #2e2b28; color: #faf8f5; }
+    .btn-outline { background: transparent; border-color: var(--border-color); color: var(--text-dark); }
+    .main-container { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+    .topbar {
+      height: 62px; background: var(--bg-panel); border-bottom: 1px solid var(--border-color);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 22px; gap: 12px;
     }
-    .isometric-bg {
-      max-width: 100%;
-      max-height: 100%;
-      border-radius: 18px;
-      mix-blend-mode: multiply;
-      -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 72%, transparent 100%);
-      mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 72%, transparent 100%);
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .topbar-left h2 { font-family: var(--font-serif); font-size: 17px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; background: #e8f5e9; color: #2e7d32; flex-shrink: 0;
     }
+    .tab-content { flex: 1; position: relative; overflow: hidden; display: none; }
+    .tab-content.active { display: flex; }
+    #sceneCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
+    #sceneCanvas:active { cursor: grabbing; }
     .controls-overlay {
-      align-items: center;
-      gap: 6px;
-      padding: 6px 8px;
+      position: absolute; top: 16px; left: 16px; z-index: 10;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color); border-radius: 10px;
+      display: flex; align-items: center; gap: 6px; padding: 5px 8px;
     }
     .ctrl-btn {
-      width: auto;
-      min-width: 32px;
-      padding: 0 10px;
-      white-space: nowrap;
-      font-size: 12px;
-      font-weight: 600;
+      height: 30px; padding: 0 10px; border: 0; background: transparent; border-radius: 6px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--text-dark);
     }
-    .hotspot.active .hotspot-tag {
-      border-color: var(--text-dark);
-      background: #2e2b28;
-      color: #faf8f5;
+    .ctrl-btn:hover { background: var(--bg-atelier); }
+    .hud-pill {
+      position: absolute; bottom: 16px; left: 16px; z-index: 10;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color); border-radius: 999px;
+      padding: 7px 14px; font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px;
+      pointer-events: none;
     }
-    .topbar-left h2 {
-      text-transform: none !important;
-      letter-spacing: 0.02em;
+    .hud-pill strong { color: var(--text-dark); }
+    .shopify-preview-view { flex: 1; overflow-y: auto; background: #faf9f6; padding: 36px; }
+    .shop-container { max-width: 1080px; margin: 0 auto; background: #fff; border: 1px solid #eee; }
+    .shop-product-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; padding: 36px; border-bottom: 1px solid #eee; }
+    .shop-gallery-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .shop-img-placeholder {
+      aspect-ratio: 4/5; background: #fbfbf9; border: 1px dashed #ddd;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; color: #999; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; padding: 14px; text-align: center;
     }
+    .shop-product-info { display: flex; flex-direction: column; gap: 16px; }
+    .shop-product-title { font-family: var(--font-serif); font-size: 25px; font-weight: 500; line-height: 1.3; }
+    .shop-price { font-size: 19px; }
+    .shop-description { font-size: 13.5px; line-height: 1.6; color: #555; }
+    .shop-variants-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .shop-pill { border: 1px solid #ddd; padding: 7px 14px; font-size: 12.5px; background: #fff; }
+    .shop-pill.active { border-color: #1a1816; background: #1a1816; color: #fff; }
+    .shop-qty-atc { display: flex; gap: 12px; margin-top: 8px; }
+    .shop-qty { display: flex; align-items: center; border: 1px solid #ccc; padding: 0 12px; gap: 14px; font-size: 13.5px; }
+    .shop-atc-btn { flex: 1; background: #d7c4a8; border: 0; color: #3d3428; padding: 13px; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .shop-specs-section { padding: 40px; background: #faf8f5; border-bottom: 1px solid #eee; display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px; }
+    .shop-specs-table { width: 100%; border-collapse: collapse; }
+    .shop-specs-table tr { border-bottom: 1px solid #e8e4dc; }
+    .shop-specs-table td { padding: 12px 0; font-size: 13.5px; }
+    .shop-specs-table td:first-child { color: #736c65; font-weight: 500; width: 35%; }
+    .shop-editorial-block { display: grid; grid-template-columns: 1fr 1fr; align-items: center; border-bottom: 1px solid #eee; }
+    .shop-editorial-img { aspect-ratio: 4/5; background: #fcfbfa; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #999; font-size: 11px; text-transform: uppercase; }
+    .shop-editorial-content { padding: 48px; display: flex; flex-direction: column; gap: 12px; }
+    .right-sidebar { width: 310px; background: var(--bg-panel); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; flex-shrink: 0; }
+    .poles-container { padding: 18px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .section-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-muted); margin-bottom: 4px; }
+    .pole-card { background: #faf8f5; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+    .pole-card:hover { border-color: var(--accent-dark); }
+    .pole-header { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .badge-ok { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #e8f5e9; color: #2e7d32; }
+    .journal-box { border-top: 1px solid var(--border-color); padding: 14px 18px; height: 170px; display: flex; flex-direction: column; }
+    .journal-list { flex: 1; overflow-y: auto; font-size: 11px; display: flex; flex-direction: column; gap: 5px; color: var(--text-muted); }
+    .drawer { position: absolute; top: 0; right: -420px; width: 420px; height: 100%; background: var(--bg-panel); box-shadow: -10px 0 30px rgba(0,0,0,0.1); z-index: 100; transition: right 0.25s ease; display: flex; flex-direction: column; border-left: 1px solid var(--border-color); }
+    .drawer.open { right: 0; }
+    .drawer-header { padding: 18px 20px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-body { padding: 18px 20px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .form-group input, .form-group textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border-color); border-radius: 6px; font-family: var(--font-sans); font-size: 12.5px; background: #faf8f5; }
+    .form-group textarea { min-height: 76px; resize: vertical; }
   </style>
 </head>
 <body>
-
-  <!-- Sidebar gauche -->
   <aside class="sidebar">
     <div class="brand">
-      <i data-lucide="home" style="color: var(--accent-dark);"></i>
+      <i data-lucide="lamp" style="color: var(--accent-dark);"></i>
       <div>
         <h1>Maison Japandi</h1>
-        <div class="brand-sub">Atelier E-com</div>
+        <div class="brand-sub">Atelier 3D</div>
       </div>
     </div>
 
-    <div class="product-select-box">
-      <label class="product-select-label">Produit actif</label>
-      <select id="productSelector" class="product-dropdown" onchange="switchProduct(this.value)">
+    <div class="side-section">
+      <label class="side-label" for="geminiApiKey">Clé API Gemini</label>
+      <input id="geminiApiKey" class="input-compact" type="password" placeholder="AIza..." autocomplete="off" />
+      <button id="btnGenerateAi" class="btn btn-secondary" type="button">
+        <i data-lucide="sparkles"></i>
+        Générer la fiche IA
+      </button>
+    </div>
+
+    <div class="side-section">
+      <label class="side-label" for="productSelector">Produit actif</label>
+      <select id="productSelector" class="product-dropdown">
         <option value="sora">Sora – Suspension cylindrique</option>
         <option value="orlia">Orlia – Suspension travertin cannelé</option>
       </select>
     </div>
 
     <nav class="nav-menu">
-      <a class="nav-item active" onclick="switchTab('atelier', this)">
-        <i data-lucide="layout"></i>
-        <span>Atelier Isométrique</span>
-      </a>
-      <a class="nav-item" onclick="switchTab('shopify', this)">
+      <button class="nav-item active" data-tab="atelier" type="button">
+        <i data-lucide="box"></i>
+        <span>Atelier Three.js</span>
+      </button>
+      <button class="nav-item" data-tab="shopify" type="button">
         <i data-lucide="shopping-bag"></i>
         <span>Aperçu Shopify</span>
-      </a>
+      </button>
     </nav>
 
     <div class="sidebar-actions">
-      <button id="btnExportCsv" class="btn btn-primary">
+      <button id="btnExportCsv" class="btn btn-primary" type="button">
         <i data-lucide="download"></i>
         Export CSV Shopify
       </button>
     </div>
   </aside>
 
-  <!-- Zone principale -->
   <main class="main-container">
     <header class="topbar">
       <div class="topbar-left">
-        <h2 id="currentProductTitle" style="font-family: var(--font-serif); font-size: 18px; font-weight: 500;">Sora – Suspension cylindrique en travertin</h2>
-        <span class="status-badge status-active">
-          <span style="width:6px; height:6px; border-radius:50%; background:#2e7d32;"></span>
-          Brouillon Shopify
-        </span>
+        <h2 id="currentProductTitle">Sora – Suspension cylindrique en travertin</h2>
+        <span class="status-badge">Brouillon Shopify</span>
       </div>
     </header>
 
-    <!-- Onglet 1 : Atelier Isométrique -->
     <div id="tab-atelier" class="tab-content active">
       <div class="controls-overlay">
-        <button class="ctrl-btn" onclick="zoomAtelier(1.15)" title="Zoom avant"><i data-lucide="zoom-in"></i></button>
-        <button class="ctrl-btn" onclick="zoomAtelier(0.85)" title="Zoom arrière"><i data-lucide="zoom-out"></i></button>
-        <button class="ctrl-btn" onclick="resetZoom()" title="Recentrer">Recentrer</button>
+        <button class="ctrl-btn" id="btnZoomIn" type="button"><i data-lucide="zoom-in"></i></button>
+        <button class="ctrl-btn" id="btnZoomOut" type="button"><i data-lucide="zoom-out"></i></button>
+        <button class="ctrl-btn" id="btnResetCam" type="button">Recentrer</button>
+        <button class="ctrl-btn" id="btnToggleLights" type="button">Mode : Auto</button>
       </div>
-
-      <div class="atelier-view" id="atelierView" onmousedown="startPan(event)" onmousemove="pan(event)" onmouseup="endPan()" onmouseleave="endPan()">
-        <div class="viewport" id="viewport">
-          <img src="atelier-maison-japandi.jpeg" class="isometric-bg" alt="Atelier Maison Japandi">
-          <div class="atelier-fallback"></div>
-
-          <!-- Hotspots interactifs au-dessus des 5 bureaux -->
-          <div class="hotspot" style="top: 42%; left: 39%;" onclick="openPoloDrawer(1)">
-            <div class="hotspot-tag">
-              <span class="dot dot-1"></span>
-              <span>1. Fiche & notes</span>
-            </div>
-          </div>
-
-          <div class="hotspot" style="top: 44%; left: 68%;" onclick="openPoloDrawer(2)">
-            <div class="hotspot-tag">
-              <span class="dot dot-2"></span>
-              <span>2. Champs méta</span>
-            </div>
-          </div>
-
-          <div class="hotspot" style="top: 61%; left: 31%;" onclick="openPoloDrawer(3)">
-            <div class="hotspot-tag">
-              <span class="dot dot-3"></span>
-              <span>3. Blocs B1/B2</span>
-            </div>
-          </div>
-
-          <div class="hotspot" style="top: 73%; left: 49%;" onclick="openPoloDrawer(4)">
-            <div class="hotspot-tag">
-              <span class="dot dot-4"></span>
-              <span>4. Galerie 4:5</span>
-            </div>
-          </div>
-
-          <div class="hotspot" style="top: 61%; left: 74%;" onclick="openPoloDrawer(5)">
-            <div class="hotspot-tag">
-              <span class="dot dot-5"></span>
-              <span>5. SEO & contrôle</span>
-            </div>
-          </div>
-        </div>
+      <canvas id="sceneCanvas"></canvas>
+      <div class="hud-pill">
+        <span style="width:7px;height:7px;border-radius:50%;background:var(--success);"></span>
+        <span>Cliquez sur un bureau</span>
+        <span>·</span>
+        <strong id="hudCompletion">5/5 pôles prêts</strong>
       </div>
     </div>
 
-    <!-- Onglet 2 : Aperçu Shopify -->
     <div id="tab-shopify" class="tab-content">
       <div class="shopify-preview-view">
         <div class="shop-container">
           <div class="shop-product-grid">
-            <!-- Galerie 2x2 Photos 4:5 neutres -->
             <div class="shop-gallery-2x2">
-              <div class="shop-img-placeholder">
-                <i data-lucide="image" style="width: 24px; height: 24px;"></i>
-                <span>Vue principale (4:5)</span>
-              </div>
-              <div class="shop-img-placeholder">
-                <i data-lucide="image" style="width: 24px; height: 24px;"></i>
-                <span>Vue ambiance (4:5)</span>
-              </div>
-              <div class="shop-img-placeholder">
-                <i data-lucide="image" style="width: 24px; height: 24px;"></i>
-                <span>Détail matière (4:5)</span>
-              </div>
-              <div class="shop-img-placeholder">
-                <i data-lucide="image" style="width: 24px; height: 24px;"></i>
-                <span>Mise en situation (4:5)</span>
-              </div>
+              <div class="shop-img-placeholder"><i data-lucide="image"></i><span>Vue principale (4:5)</span></div>
+              <div class="shop-img-placeholder"><i data-lucide="image"></i><span>Vue ambiance (4:5)</span></div>
+              <div class="shop-img-placeholder"><i data-lucide="image"></i><span>Détail matière (4:5)</span></div>
+              <div class="shop-img-placeholder"><i data-lucide="image"></i><span>Mise en situation (4:5)</span></div>
             </div>
-
-            <!-- Colonne infos produit -->
             <div class="shop-product-info">
-              <div class="shop-brand-name">Maison Japandi</div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:#8c8276;">Maison Japandi</div>
               <h1 id="shopTitle" class="shop-product-title">Sora – Suspension cylindrique en travertin</h1>
               <div id="shopPrice" class="shop-price">119,90 €</div>
-              <p id="shopDesc" class="shop-description">
-                La suspension Sora célèbre la beauté brute du travertin à travers une ligne cylindrique épurée...
-              </p>
-
-              <div id="shopVariantsContainer" style="display: none;">
-                <div style="font-size: 11px; text-transform: uppercase; margin-bottom: 6px; font-weight: 600;">Couleur</div>
+              <p id="shopDesc" class="shop-description"></p>
+              <div id="shopVariantsContainer" style="display:none;">
+                <div style="font-size:11px;text-transform:uppercase;margin-bottom:6px;font-weight:600;">Couleur</div>
                 <div id="shopPills" class="shop-variants-pills"></div>
               </div>
-
               <div class="shop-qty-atc">
-                <div class="shop-qty">
-                  <span>−</span>
-                  <span>1</span>
-                  <span>+</span>
-                </div>
-                <button class="shop-atc-btn">Ajouter Au Panier</button>
+                <div class="shop-qty"><span>−</span><span>1</span><span>+</span></div>
+                <button class="shop-atc-btn" type="button">Ajouter Au Panier</button>
               </div>
             </div>
           </div>
 
-          <!-- Dimensions & caractéristiques -->
           <div class="shop-specs-section">
-            <div class="shop-specs-left">
-              <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #8c8276; margin-bottom: 6px;">Maison Japandi</div>
-              <h3>Dimensions & caractéristiques</h3>
-              <p style="font-size: 13px; color: #736c65; line-height: 1.5;">Découvrez toutes les caractéristiques de ce luminaire pour bien choisir celui qui s'adaptera à votre intérieur.</p>
-            </div>
             <div>
-              <table class="shop-specs-table">
-                <tr>
-                  <td>Dimensions</td>
-                  <td id="specDimensions">Diamètre 6,5 cm x Hauteur 16 cm - Câble 180 cm</td>
-                </tr>
-                <tr>
-                  <td>Matériau</td>
-                  <td id="specMaterial">Travertin naturel</td>
-                </tr>
-                <tr>
-                  <td>Ampoule</td>
-                  <td id="specBulb">Non incluse (culot standard à prévoir)</td>
-                </tr>
-                <tr>
-                  <td>Alimentation</td>
-                  <td id="specPower">Courant alternatif (AC), 90-260 V</td>
-                </tr>
-                <tr>
-                  <td>Installation</td>
-                  <td id="specInstall">Suspension à cordon / Assemblage requis</td>
-                </tr>
-              </table>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#8c8276;margin-bottom:6px;">Maison Japandi</div>
+              <h3 style="font-family:var(--font-serif);font-size:23px;font-weight:500;margin-bottom:10px;">Dimensions & caractéristiques</h3>
+              <p style="font-size:13px;color:#736c65;line-height:1.5;">Caractéristiques synchronisées avec les champs méta de la fiche.</p>
             </div>
+            <table class="shop-specs-table">
+              <tr><td>Dimensions</td><td id="specDimensions"></td></tr>
+              <tr><td>Matériau</td><td id="specMaterial"></td></tr>
+              <tr><td>Ampoule</td><td id="specBulb"></td></tr>
+              <tr><td>Alimentation</td><td id="specPower"></td></tr>
+              <tr><td>Installation</td><td id="specInstall"></td></tr>
+            </table>
           </div>
 
-          <!-- Bloc éditorial B1 (Image gauche, texte droite) -->
-          <div class="shop-editorial-block" style="border-bottom: 1px solid #eee;">
-            <div class="shop-editorial-img">
-              <i data-lucide="image" style="width: 24px; height: 24px;"></i>
-              <span>Visuel Bloc B1 (4:5)</span>
-            </div>
-            <div class="shop-editorial-content">
-              <div id="b1Eyebrow" class="shop-editorial-eyebrow">Matières & contrastes</div>
-              <h3 id="b1Title" class="shop-editorial-title">Une ligne minérale brute</h3>
-              <p id="b1Desc" class="shop-editorial-desc">La suspension Sora met en valeur la texture naturelle du travertin...</p>
-            </div>
-          </div>
-
-          <!-- Bloc éditorial B2 (Texte gauche, image droite) -->
           <div class="shop-editorial-block">
+            <div class="shop-editorial-img"><i data-lucide="image"></i><span>Visuel Bloc B1 (4:5)</span></div>
             <div class="shop-editorial-content">
-              <div id="b2Eyebrow" class="shop-editorial-eyebrow">Mise en espace</div>
-              <h3 id="b2Title" class="shop-editorial-title">Une présence sculpturale</h3>
-              <p id="b2Desc" class="shop-editorial-desc">Idéale en répétition au-dessus d'un comptoir ou en chevet...</p>
+              <div id="b1Eyebrow" style="font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:#8c8276;"></div>
+              <h3 id="b1Title" style="font-family:var(--font-serif);font-size:21px;font-weight:500;"></h3>
+              <p id="b1Desc" style="font-size:13.5px;line-height:1.6;color:#555;"></p>
             </div>
-            <div class="shop-editorial-img">
-              <i data-lucide="image" style="width: 24px; height: 24px;"></i>
-              <span>Visuel Bloc B2 (4:5)</span>
+          </div>
+
+          <div class="shop-editorial-block" style="border-bottom:0;">
+            <div class="shop-editorial-content">
+              <div id="b2Eyebrow" style="font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:#8c8276;"></div>
+              <h3 id="b2Title" style="font-family:var(--font-serif);font-size:21px;font-weight:500;"></h3>
+              <p id="b2Desc" style="font-size:13.5px;line-height:1.6;color:#555;"></p>
             </div>
+            <div class="shop-editorial-img"><i data-lucide="image"></i><span>Visuel Bloc B2 (4:5)</span></div>
           </div>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- Panneau droit : Pôles et Journal -->
   <aside class="right-sidebar">
     <div class="poles-container">
       <div class="section-title">Pôles de l'atelier</div>
-
-      <div class="pole-card" onclick="openPoloDrawer(1)">
-        <div class="pole-header">
-          <span class="pole-name">1. Fiche & notes</span>
-          <span id="badge-p1" class="badge-status badge-ok">Prêt</span>
-        </div>
-        <div style="font-size: 11px; color: var(--text-muted);">Titre, description, prix & variantes</div>
-      </div>
-
-      <div class="pole-card" onclick="openPoloDrawer(2)">
-        <div class="pole-header">
-          <span class="pole-name">2. Champs méta</span>
-          <span id="badge-p2" class="badge-status badge-ok">Prêt</span>
-        </div>
-        <div style="font-size: 11px; color: var(--text-muted);">Dimensions, matériaux, alimentation</div>
-      </div>
-
-      <div class="pole-card" onclick="openPoloDrawer(3)">
-        <div class="pole-header">
-          <span class="pole-name">3. Blocs B1/B2</span>
-          <span id="badge-p3" class="badge-status badge-ok">Prêt</span>
-        </div>
-        <div style="font-size: 11px; color: var(--text-muted);">Contenus éditoriaux marketing</div>
-      </div>
-
-      <div class="pole-card" onclick="openPoloDrawer(4)">
-        <div class="pole-header">
-          <span class="pole-name">4. Galerie 4:5</span>
-          <span id="badge-p4" class="badge-status badge-ok">Prêt</span>
-        </div>
-        <div style="font-size: 11px; color: var(--text-muted);">5 photos standardisées 4:5</div>
-      </div>
-
-      <div class="pole-card" onclick="openPoloDrawer(5)">
-        <div class="pole-header">
-          <span class="pole-name">5. SEO & contrôle</span>
-          <span id="badge-p5" class="badge-status badge-ok">Vérifié</span>
-        </div>
-        <div style="font-size: 11px; color: var(--text-muted);">Meta title, description, handle</div>
-      </div>
+      <div class="pole-card" data-pole="1"><div class="pole-header"><span>1. Fiche & notes</span><span class="badge-ok">Prêt</span></div><div style="font-size:11px;color:var(--text-muted);">Titre, description, prix</div></div>
+      <div class="pole-card" data-pole="2"><div class="pole-header"><span>2. Champs méta</span><span class="badge-ok">Prêt</span></div><div style="font-size:11px;color:var(--text-muted);">Dimensions, matériau, alimentation</div></div>
+      <div class="pole-card" data-pole="3"><div class="pole-header"><span>3. Blocs B1/B2</span><span class="badge-ok">Prêt</span></div><div style="font-size:11px;color:var(--text-muted);">Contenus éditoriaux</div></div>
+      <div class="pole-card" data-pole="4"><div class="pole-header"><span>4. Galerie 4:5</span><span class="badge-ok">Prêt</span></div><div style="font-size:11px;color:var(--text-muted);">5 emplacements normalisés</div></div>
+      <div class="pole-card" data-pole="5"><div class="pole-header"><span>5. SEO & contrôle</span><span class="badge-ok">Vérifié</span></div><div style="font-size:11px;color:var(--text-muted);">Handle, title sans suffixe</div></div>
     </div>
-
-    <!-- Journal d'activité -->
     <div class="journal-box">
       <div class="section-title">Journal d'activité</div>
-      <div id="journalList" class="journal-list">
-        <div class="journal-item">
-          <span class="journal-time">10:15</span>
-          <span>Atelier chargé. Produit Sora prêt.</span>
-        </div>
-      </div>
+      <div id="journalList" class="journal-list"></div>
     </div>
   </aside>
 
-  <!-- Tiroir coulissant d'édition (Drawer) -->
   <div id="editorDrawer" class="drawer">
     <div class="drawer-header">
-      <h3 id="drawerTitle" class="drawer-title">Édition pôle</h3>
-      <button class="close-btn" onclick="closeDrawer()"><i data-lucide="x"></i></button>
+      <h3 id="drawerTitle" style="font-size:15px;font-weight:600;">Édition pôle</h3>
+      <button id="btnCloseDrawer" type="button" style="background:0;border:0;cursor:pointer;"><i data-lucide="x"></i></button>
     </div>
-    <div id="drawerBody" class="drawer-body">
-      <!-- Rempli dynamiquement -->
-    </div>
+    <div id="drawerBody" class="drawer-body"></div>
   </div>
 
-  <script>
-    // Initialisation des icônes Lucide
+  <script type="module">
+    import { createAtelierScene } from './scene/atelier-scene.js';
+
     lucide.createIcons();
 
-    // Modèle de données
+    const KEY_STORAGE = 'mj_gemini_key_v1';
+    const apiKeyInput = document.getElementById('geminiApiKey');
+    apiKeyInput.value = localStorage.getItem(KEY_STORAGE) || '';
+    apiKeyInput.addEventListener('change', () => localStorage.setItem(KEY_STORAGE, apiKeyInput.value.trim()));
+
     const products = {
       sora: {
-        id: "sora",
-        title: "Sora – Suspension cylindrique en travertin",
-        vendor: "Maison Japandi",
-        category: "Maison et jardin > Éclairage > Appareils d’éclairage > Suspensions lumineuses",
-        type: "Suspension",
-        collections: "Suspensions lumineuses",
-        description: "La suspension Sora célèbre la beauté brute du travertin à travers une ligne cylindrique épurée. Son abat-jour en pierre naturelle diffuse une lumière ciblée et chaleureuse, idéale pour structurer l'espace au-dessus d'un comptoir, d'une table de chevet ou en accumulation dans un salon. Un luminaire au design intemporel qui ancre la décoration dans une esthétique minérale et apaisante.",
-        price: "119.90",
-        variants: [{ color: "Standard", price: "119.90", stock: "145" }],
+        id: 'sora',
+        title: 'Sora – Suspension cylindrique en travertin',
+        vendor: 'Maison Japandi',
+        category: 'Maison et jardin > Éclairage > Appareils d’éclairage > Suspensions lumineuses',
+        type: 'Suspension',
+        collections: 'Suspensions lumineuses',
+        description: 'La suspension Sora célèbre la beauté brute du travertin à travers une ligne cylindrique épurée.',
+        price: '119.90',
+        variants: [{ color: 'Standard', price: '119.90', stock: '145' }],
         metaProduct: {
-          dimensions: "Diamètre 6,5 cm x Hauteur 16 cm - Câble 180 cm (réglable)",
-          materiau: "Travertin",
-          ampoule: "Non incluse (culot standard à prévoir)",
-          alimentation: "Courant alternatif (AC), 90-260 V",
-          installation: "Suspension à cordon\nAssemblage requis"
+          dimensions: 'Diamètre 6,5 cm x Hauteur 16 cm - Câble 180 cm (réglable)',
+          materiau: 'Travertin',
+          ampoule: 'Non incluse (culot standard à prévoir)',
+          alimentation: 'Courant alternatif (AC), 90-260 V',
+          installation: 'Suspension à cordon\nAssemblage requis',
         },
-        b1: {
-          eyebrow: "Matières & contrastes",
-          title: "Une ligne minérale brute",
-          description: "La suspension Sora met en valeur la texture poreuse et authentique du travertin naturel, sculpté dans un bloc unique pour une présence minérale subtile."
-        },
-        b2: {
-          eyebrow: "Mise en espace",
-          title: "Une présence sculpturale",
-          description: "Idéale installée seule ou en série au-dessus d'un comptoir de cuisine, d'une table de chevet ou dans un coin salon pour un éclairage d'ambiance intime."
-        },
+        b1: { eyebrow: 'Matières & contrastes', title: 'Une ligne minérale brute', description: 'Texture poreuse et authentique du travertin naturel.' },
+        b2: { eyebrow: 'Mise en espace', title: 'Une présence sculpturale', description: 'Idéale en répétition au-dessus d’un comptoir ou en chevet.' },
         seo: {
-          handle: "sora-suspension-cylindrique-en-travertin",
-          title: "Sora – Suspension cylindrique en travertin",
-          description: "Découvrez la suspension Sora en travertin naturel. Un luminaire épuré au design Wabi-Sabi pour un intérieur sobre et chaleureux."
-        }
+          handle: 'sora-suspension-cylindrique-en-travertin',
+          title: 'Sora – Suspension cylindrique en travertin',
+          description: 'Découvrez la suspension Sora en travertin naturel.',
+        },
       },
       orlia: {
-        id: "orlia",
-        title: "Orlia – Suspension travertin cannelé",
-        vendor: "Maison Japandi",
-        category: "Maison et jardin > Éclairage > Appareils d’éclairage > Suspensions lumineuses",
-        type: "Suspension",
-        collections: "Suspensions lumineuses",
-        description: "La suspension Orlia marie le travertin cannelé et un anneau de noyer chaleureux. Son relief architectural capte la lumière avec élégance, offrant un contraste raffiné entre pierre et bois pour illuminer un salon ou une salle à manger Japandi.",
-        price: "124.90",
+        id: 'orlia',
+        title: 'Orlia – Suspension travertin cannelé',
+        vendor: 'Maison Japandi',
+        category: 'Maison et jardin > Éclairage > Appareils d’éclairage > Suspensions lumineuses',
+        type: 'Suspension',
+        collections: 'Suspensions lumineuses',
+        description: 'La suspension Orlia marie le travertin cannelé et un anneau de noyer chaleureux.',
+        price: '124.90',
         variants: [
-          { color: "Bois clair", price: "124.90", stock: "80" },
-          { color: "Noyer", price: "124.90", stock: "65" }
+          { color: 'Bois clair', price: '124.90', stock: '80' },
+          { color: 'Noyer', price: '124.90', stock: '65' },
         ],
         metaProduct: {
-          dimensions: "Diamètre 14 cm x Hauteur 18 cm - Câble 170 cm (réglable)",
-          materiau: "Travertin & Bois",
-          ampoule: "LED intégrée (incluse)",
-          alimentation: "220–240 V (compatible installation standard France)",
-          installation: "Suspension à cordon\nAssemblage requis"
+          dimensions: 'Diamètre 14 cm x Hauteur 18 cm - Câble 170 cm (réglable)',
+          materiau: 'Travertin & Bois',
+          ampoule: 'LED intégrée (incluse)',
+          alimentation: '220–240 V (compatible installation standard France)',
+          installation: 'Suspension à cordon\nAssemblage requis',
         },
-        b1: {
-          eyebrow: "Artisanat & texture",
-          title: "Le jeu du travertin cannelé",
-          description: "Les fines cannelures sculptées dans la pierre créent un relief rythmé qui adoucit la minéralité du travertin."
-        },
-        b2: {
-          eyebrow: "Harmonie des matières",
-          title: "L'accent chaleureux du bois",
-          description: "Un anneau de bois massif souligne la base de la suspension, apportant une transition naturelle et équilibrée."
-        },
+        b1: { eyebrow: 'Artisanat & texture', title: 'Le jeu du travertin cannelé', description: 'Relief rythmé qui adoucit la minéralité du travertin.' },
+        b2: { eyebrow: 'Harmonie des matières', title: 'L’accent chaleureux du bois', description: 'Transition naturelle entre pierre et bois massif.' },
         seo: {
-          handle: "orlia-suspension-travertin-cannele",
-          title: "Orlia – Suspension travertin cannelé",
-          description: "La suspension Orlia en travertin cannelé et bois massif. Un design architectural et chaleureux pour votre intérieur Japandi."
-        }
-      }
+          handle: 'orlia-suspension-travertin-cannele',
+          title: 'Orlia – Suspension travertin cannelé',
+          description: 'La suspension Orlia en travertin cannelé et bois massif.',
+        },
+      },
     };
 
-    let activeProductId = "sora";
-    let scale = 1.0;
-    let panX = 0, panY = 0;
-    let isDragging = false;
-    let startX = 0, startY = 0;
-
-    // Changement de produit
-    function switchProduct(id) {
-      activeProductId = id;
-      document.getElementById("currentProductTitle").innerText = products[id].title;
-      updateShopifyPreview();
-      addLog(`Produit actif : ${products[id].title}`);
-    }
-
-    // Gestion des onglets
-    function switchTab(tabId, el) {
-      document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
-      el.classList.add("active");
-      document.querySelectorAll(".tab-content").forEach(content => content.classList.remove("active"));
-      document.getElementById(`tab-${tabId}`).classList.add("active");
-    }
-
-    // Pan & Zoom Atelier
-    const viewport = document.getElementById("viewport");
-    function zoomAtelier(factor) {
-      scale = Math.min(Math.max(scale * factor, 0.6), 2.5);
-      applyTransform();
-    }
-    function resetZoom() {
-      scale = 1.0;
-      panX = 0;
-      panY = 0;
-      applyTransform();
-    }
-    function applyTransform() {
-      viewport.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
-    }
-    function startPan(e) {
-      if (e.target.closest(".hotspot") || e.target.closest(".controls-overlay")) return;
-      isDragging = true;
-      startX = e.clientX - panX;
-      startY = e.clientY - panY;
-    }
-    function pan(e) {
-      if (!isDragging) return;
-      panX = e.clientX - startX;
-      panY = e.clientY - startY;
-      applyTransform();
-    }
-    function endPan() {
-      isDragging = false;
-    }
-
-    // Tiroir d'édition (Drawer)
-    const drawer = document.getElementById("editorDrawer");
-    const drawerTitle = document.getElementById("drawerTitle");
-    const drawerBody = document.getElementById("drawerBody");
-
-    function openPoloDrawer(poleId) {
-      const p = products[activeProductId];
-      drawer.classList.add("open");
-      setActivePole(poleId);
-
-      if (poleId === 1) {
-        drawerTitle.innerText = "1. Fiche & notes";
-        drawerBody.innerHTML = `
-          <div class="form-group">
-            <label>Titre produit</label>
-            <input type="text" id="editTitle" value="${p.title}">
-          </div>
-          <div class="form-group">
-            <label>Description</label>
-            <textarea id="editDesc">${p.description}</textarea>
-          </div>
-          <div class="form-group">
-            <label>Prix de base (€)</label>
-            <input type="text" id="editPrice" value="${p.price}">
-          </div>
-          <button class="btn btn-primary" onclick="savePole(1)">Enregistrer</button>
-        `;
-      } else if (poleId === 2) {
-        drawerTitle.innerText = "2. Champs méta";
-        drawerBody.innerHTML = `
-          <div class="form-group">
-            <label>Dimensions</label>
-            <input type="text" id="editMetaDim" value="${p.metaProduct.dimensions}">
-          </div>
-          <div class="form-group">
-            <label>Matériau</label>
-            <input type="text" id="editMetaMat" value="${p.metaProduct.materiau}">
-          </div>
-          <div class="form-group">
-            <label>Ampoule</label>
-            <input type="text" id="editMetaBulb" value="${p.metaProduct.ampoule}">
-          </div>
-          <div class="form-group">
-            <label>Alimentation</label>
-            <input type="text" id="editMetaPower" value="${p.metaProduct.alimentation}">
-          </div>
-          <div class="form-group">
-            <label>Installation</label>
-            <textarea id="editMetaInstall">${p.metaProduct.installation}</textarea>
-          </div>
-          <button class="btn btn-primary" onclick="savePole(2)">Enregistrer</button>
-        `;
-      } else if (poleId === 3) {
-        drawerTitle.innerText = "3. Blocs B1/B2";
-        drawerBody.innerHTML = `
-          <h4 style="font-size:12px; font-weight:700; margin-top:10px;">BLOC B1</h4>
-          <div class="form-group">
-            <label>Surlignage (Eyebrow)</label>
-            <input type="text" id="editB1Eye" value="${p.b1.eyebrow}">
-          </div>
-          <div class="form-group">
-            <label>Titre</label>
-            <input type="text" id="editB1Title" value="${p.b1.title}">
-          </div>
-          <div class="form-group">
-            <label>Description</label>
-            <textarea id="editB1Desc">${p.b1.description}</textarea>
-          </div>
-          <h4 style="font-size:12px; font-weight:700; margin-top:15px;">BLOC B2</h4>
-          <div class="form-group">
-            <label>Surlignage (Eyebrow)</label>
-            <input type="text" id="editB2Eye" value="${p.b2.eyebrow}">
-          </div>
-          <div class="form-group">
-            <label>Titre</label>
-            <input type="text" id="editB2Title" value="${p.b2.title}">
-          </div>
-          <div class="form-group">
-            <label>Description</label>
-            <textarea id="editB2Desc">${p.b2.description}</textarea>
-          </div>
-          <button class="btn btn-primary" onclick="savePole(3)">Enregistrer</button>
-        `;
-      } else if (poleId === 4) {
-        drawerTitle.innerText = "4. Galerie 4:5";
-        drawerBody.innerHTML = `
-          <div style="font-size:12px; color:var(--text-muted); line-height:1.5;">
-            Les 5 emplacements photos standardisés au format 4:5 :
-            <ul style="margin: 10px 0 14px 18px;">
-              <li>1. Principale (vue d'ensemble)</li>
-              <li>2. Ambiance (mise en scène chambre/salon)</li>
-              <li>3. Détail matière (gros plan travertin)</li>
-              <li>4. Mise en situation</li>
-              <li>5. Photo variante / échelle</li>
-            </ul>
-            <p style="font-weight:600;">Statut : Prêt pour import Shopify.</p>
-          </div>
-          <button class="btn btn-primary" onclick="closeDrawer()">Fermer</button>
-        `;
-      } else if (poleId === 5) {
-        drawerTitle.innerText = "5. SEO & contrôle";
-        drawerBody.innerHTML = `
-          <div class="form-group">
-            <label>URL handle</label>
-            <input type="text" id="editSeoHandle" value="${p.seo.handle}">
-          </div>
-          <div class="form-group">
-            <label>SEO Title</label>
-            <input type="text" id="editSeoTitle" value="${p.seo.title}">
-          </div>
-          <div class="form-group">
-            <label>SEO Description</label>
-            <textarea id="editSeoDesc">${p.seo.description}</textarea>
-          </div>
-          <button class="btn btn-primary" onclick="savePole(5)">Enregistrer</button>
-        `;
-      }
-    }
-
-    function closeDrawer() {
-      drawer.classList.remove("open");
-      setActivePole(null);
-    }
-    
-    // Mettre en surbrillance le pôle actif dans l'atelier et le panneau droit
-    function setActivePole(poleId) {
-      document.querySelectorAll(".hotspot").forEach((el, idx) => {
-        el.classList.toggle("active", idx + 1 === poleId);
-      });
-    }
-    
-    function savePole(poleId) {
-      const p = products[activeProductId];
-      if (poleId === 1) {
-        p.title = document.getElementById("editTitle").value;
-        p.description = document.getElementById("editDesc").value;
-        p.price = document.getElementById("editPrice").value;
-        document.getElementById("currentProductTitle").innerText = p.title;
-        addLog(`Pôle 1 enregistré : ${p.title}`);
-      } else if (poleId === 2) {
-        p.metaProduct.dimensions = document.getElementById("editMetaDim").value;
-        p.metaProduct.materiau = document.getElementById("editMetaMat").value;
-        p.metaProduct.ampoule = document.getElementById("editMetaBulb").value;
-        p.metaProduct.alimentation = document.getElementById("editMetaPower").value;
-        p.metaProduct.installation = document.getElementById("editMetaInstall").value;
-        addLog(`Pôle 2 (Champs méta) mis à jour`);
-      } else if (poleId === 3) {
-        p.b1.eyebrow = document.getElementById("editB1Eye").value;
-        p.b1.title = document.getElementById("editB1Title").value;
-        p.b1.description = document.getElementById("editB1Desc").value;
-        p.b2.eyebrow = document.getElementById("editB2Eye").value;
-        p.b2.title = document.getElementById("editB2Title").value;
-        p.b2.description = document.getElementById("editB2Desc").value;
-        addLog(`Pôle 3 (Blocs B1/B2) mis à jour`);
-      } else if (poleId === 5) {
-        p.seo.handle = document.getElementById("editSeoHandle").value;
-        p.seo.title = document.getElementById("editSeoTitle").value;
-        p.seo.description = document.getElementById("editSeoDesc").value;
-        addLog(`Pôle 5 (SEO) mis à jour`);
-      }
-      updateShopifyPreview();
-      closeDrawer();
-    }
+    let activeId = 'sora';
+    const cleanSeoSuffix = (s) => (s || '').replace(/\s*[-|–—]\s*maison\s+japandi\s*$/i, '').trim();
 
     function addLog(msg) {
       const time = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      const list = document.getElementById("journalList");
-      const item = document.createElement("div");
-      item.className = "journal-item";
-      item.innerHTML = `<span class="journal-time">${time}</span><span>${msg}</span>`;
-      list.appendChild(item);
+      const list = document.getElementById('journalList');
+      const row = document.createElement('div');
+      row.innerHTML = `<strong style="color:var(--text-dark)">${time}</strong> ${msg}`;
+      list.appendChild(row);
       list.scrollTop = list.scrollHeight;
     }
 
-    // Mise à jour de l'aperçu Shopify
     function updateShopifyPreview() {
-      const p = products[activeProductId];
-      document.getElementById("shopTitle").innerText = p.title;
-      document.getElementById("shopPrice").innerText = parseFloat(p.price).toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + " €";
-      document.getElementById("shopDesc").innerText = p.description;
+      const p = products[activeId];
+      document.getElementById('currentProductTitle').textContent = p.title;
+      document.getElementById('shopTitle').textContent = p.title;
+      document.getElementById('shopPrice').textContent = `${parseFloat(p.price).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} €`;
+      document.getElementById('shopDesc').textContent = p.description;
+      document.getElementById('specDimensions').textContent = p.metaProduct.dimensions;
+      document.getElementById('specMaterial').textContent = p.metaProduct.materiau;
+      document.getElementById('specBulb').textContent = p.metaProduct.ampoule;
+      document.getElementById('specPower').textContent = p.metaProduct.alimentation;
+      document.getElementById('specInstall').textContent = p.metaProduct.installation.replace(/\n/g, ' / ');
+      document.getElementById('b1Eyebrow').textContent = p.b1.eyebrow;
+      document.getElementById('b1Title').textContent = p.b1.title;
+      document.getElementById('b1Desc').textContent = p.b1.description;
+      document.getElementById('b2Eyebrow').textContent = p.b2.eyebrow;
+      document.getElementById('b2Title').textContent = p.b2.title;
+      document.getElementById('b2Desc').textContent = p.b2.description;
 
-      document.getElementById("specDimensions").innerText = p.metaProduct.dimensions;
-      document.getElementById("specMaterial").innerText = p.metaProduct.materiau;
-      document.getElementById("specBulb").innerText = p.metaProduct.ampoule;
-      document.getElementById("specPower").innerText = p.metaProduct.alimentation;
-      document.getElementById("specInstall").innerText = p.metaProduct.installation.replace(/\n/g, " / ");
-
-      document.getElementById("b1Eyebrow").innerText = p.b1.eyebrow;
-      document.getElementById("b1Title").innerText = p.b1.title;
-      document.getElementById("b1Desc").innerText = p.b1.description;
-
-      document.getElementById("b2Eyebrow").innerText = p.b2.eyebrow;
-      document.getElementById("b2Title").innerText = p.b2.title;
-      document.getElementById("b2Desc").innerText = p.b2.description;
-
-      const vContainer = document.getElementById("shopVariantsContainer");
-      const pills = document.getElementById("shopPills");
-      if (p.variants && p.variants.length > 1) {
-        vContainer.style.display = "block";
-        pills.innerHTML = p.variants.map((v, idx) => `
-          <div class="shop-pill ${idx === 0 ? 'active' : ''}">${v.color}</div>
-        `).join("");
+      const vWrap = document.getElementById('shopVariantsContainer');
+      const pills = document.getElementById('shopPills');
+      if (p.variants.length > 1) {
+        vWrap.style.display = 'block';
+        pills.innerHTML = p.variants.map((v, i) => `<span class="shop-pill ${i === 0 ? 'active' : ''}">${v.color}</span>`).join('');
       } else {
-        vContainer.style.display = "none";
+        vWrap.style.display = 'none';
       }
     }
 
-    // Export CSV Shopify (format product_template.csv)
-    document.getElementById("btnExportCsv").onclick = () => {
-      const p = products[activeProductId];
-      const handle = p.seo.handle || p.id;
+    const drawer = document.getElementById('editorDrawer');
+    function openPoloDrawer(poleId) {
+      const p = products[activeId];
+      drawer.classList.add('open');
+      const titleEl = document.getElementById('drawerTitle');
+      const bodyEl = document.getElementById('drawerBody');
 
-      // Nettoyage SEO Title
-      const cleanSeoTitle = (p.seo.title || p.title || "")
-        .replace(/\s*[-|–—]\s*maison\s+japandi\s*$/i, "")
-        .trim();
-
-      const bodyHtml = `<p>${p.description.replace(/"/g, '""')}</p>`;
-
-      const headers = [
-        "Title", "URL handle", "Description", "Vendor", "Product category", "Type", "Tags",
-        "Published on online store", "Status",
-        "Option1 name", "Option1 value",
-        "Price", "Charge tax", "Inventory tracker", "Inventory quantity",
-        "Continue selling when out of stock", "Weight value (grams)", "Weight unit for display",
-        "Requires shipping", "Fulfillment service", "Gift card",
-        "SEO title", "SEO description",
-        "Alimentation (product.metafields.custom.alimentation)",
-        "Ampoule (product.metafields.custom.ampoule)",
-        "Dimensions (product.metafields.custom.dimensions)",
-        "Installation (product.metafields.custom.installation)",
-        "Matériau (product.metafields.custom.materiau)"
-      ];
-
-      const isSingle = p.variants.length <= 1;
-      const vars = isSingle ? [{ color: "Default Title", price: p.price, stock: p.variants[0]?.stock || "100" }] : p.variants;
-
-      const rows = vars.map((v, i) => [
-        i === 0 ? p.title : "",
-        handle,
-        i === 0 ? bodyHtml : "",
-        i === 0 ? p.vendor : "",
-        i === 0 ? p.category : "",
-        i === 0 ? p.type : "",
-        i === 0 ? p.collections : "",
-        i === 0 ? "FALSE" : "",
-        i === 0 ? "Draft" : "",
-        isSingle ? "Title" : "Couleur",
-        isSingle ? "Default Title" : v.color,
-        v.price,
-        i === 0 ? "TRUE" : "",
-        i === 0 ? "shopify" : "",
-        v.stock,
-        i === 0 ? "DENY" : "",
-        i === 0 ? "0" : "",
-        i === 0 ? "kg" : "",
-        i === 0 ? "TRUE" : "",
-        i === 0 ? "manual" : "",
-        i === 0 ? "FALSE" : "",
-        i === 0 ? cleanSeoTitle : "",
-        i === 0 ? p.seo.description : "",
-        i === 0 ? p.metaProduct.alimentation : "",
-        i === 0 ? p.metaProduct.ampoule : "",
-        i === 0 ? p.metaProduct.dimensions : "",
-        i === 0 ? p.metaProduct.installation : "",
-        i === 0 ? p.metaProduct.materiau : ""
-      ]);
-
-      function csvEscape(val) {
-        if (val === null || val === undefined) return "";
-        const s = String(val);
-        if (s.includes(",") || s.includes('"') || s.includes("\n") || s.includes(";")) {
-          return '"' + s.replace(/"/g, '""') + '"';
-        }
-        return s;
+      if (poleId === 1) {
+        titleEl.textContent = '1. Fiche & notes';
+        bodyEl.innerHTML = `
+          <div class="form-group"><label>Titre</label><input id="fTitle" value="${p.title}" /></div>
+          <div class="form-group"><label>Prix (€)</label><input id="fPrice" value="${p.price}" /></div>
+          <div class="form-group"><label>Description</label><textarea id="fDesc">${p.description}</textarea></div>
+          <button class="btn btn-primary" id="saveDrawer" type="button">Enregistrer</button>`;
+        document.getElementById('saveDrawer').onclick = () => {
+          p.title = document.getElementById('fTitle').value;
+          p.price = document.getElementById('fPrice').value;
+          p.description = document.getElementById('fDesc').value;
+          updateShopifyPreview();
+          addLog('Pôle 1 mis à jour.');
+          drawer.classList.remove('open');
+        };
+      } else if (poleId === 2) {
+        titleEl.textContent = '2. Champs méta';
+        bodyEl.innerHTML = `
+          <div class="form-group"><label>Dimensions</label><input id="mDim" value="${p.metaProduct.dimensions}" /></div>
+          <div class="form-group"><label>Matériau</label><input id="mMat" value="${p.metaProduct.materiau}" /></div>
+          <div class="form-group"><label>Ampoule</label><input id="mBulb" value="${p.metaProduct.ampoule}" /></div>
+          <div class="form-group"><label>Alimentation</label><input id="mPow" value="${p.metaProduct.alimentation}" /></div>
+          <button class="btn btn-primary" id="saveDrawer" type="button">Enregistrer</button>`;
+        document.getElementById('saveDrawer').onclick = () => {
+          p.metaProduct.dimensions = document.getElementById('mDim').value;
+          p.metaProduct.materiau = document.getElementById('mMat').value;
+          p.metaProduct.ampoule = document.getElementById('mBulb').value;
+          p.metaProduct.alimentation = document.getElementById('mPow').value;
+          updateShopifyPreview();
+          addLog('Pôle 2 mis à jour.');
+          drawer.classList.remove('open');
+        };
+      } else if (poleId === 3) {
+        titleEl.textContent = '3. Blocs B1/B2';
+        bodyEl.innerHTML = `
+          <div class="form-group"><label>B1 Titre</label><input id="b1t" value="${p.b1.title}" /></div>
+          <div class="form-group"><label>B1 Texte</label><textarea id="b1d">${p.b1.description}</textarea></div>
+          <div class="form-group"><label>B2 Titre</label><input id="b2t" value="${p.b2.title}" /></div>
+          <div class="form-group"><label>B2 Texte</label><textarea id="b2d">${p.b2.description}</textarea></div>
+          <button class="btn btn-primary" id="saveDrawer" type="button">Enregistrer</button>`;
+        document.getElementById('saveDrawer').onclick = () => {
+          p.b1.title = document.getElementById('b1t').value;
+          p.b1.description = document.getElementById('b1d').value;
+          p.b2.title = document.getElementById('b2t').value;
+          p.b2.description = document.getElementById('b2d').value;
+          updateShopifyPreview();
+          addLog('Pôle 3 mis à jour.');
+          drawer.classList.remove('open');
+        };
+      } else if (poleId === 5) {
+        titleEl.textContent = '5. SEO & contrôle';
+        bodyEl.innerHTML = `
+          <div class="form-group"><label>Handle</label><input id="sHandle" value="${p.seo.handle}" /></div>
+          <div class="form-group"><label>SEO Title</label><input id="sTitle" value="${cleanSeoSuffix(p.seo.title)}" /></div>
+          <div class="form-group"><label>SEO Description</label><textarea id="sDesc">${p.seo.description}</textarea></div>
+          <button class="btn btn-primary" id="saveDrawer" type="button">Enregistrer</button>`;
+        document.getElementById('saveDrawer').onclick = () => {
+          p.seo.handle = document.getElementById('sHandle').value;
+          p.seo.title = cleanSeoSuffix(document.getElementById('sTitle').value);
+          p.seo.description = document.getElementById('sDesc').value;
+          addLog('Pôle 5 (SEO) mis à jour.');
+          drawer.classList.remove('open');
+        };
+      } else {
+        titleEl.textContent = '4. Galerie 4:5';
+        bodyEl.innerHTML = `<p style="font-size:12.5px;color:var(--text-muted);">5 emplacements 4:5 prêts pour l'import brouillon.</p>`;
       }
+    }
 
-      const csvContent = "\uFEFF" + [headers, ...rows].map(r => r.map(csvEscape).join(",")).join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    document.getElementById('btnCloseDrawer').onclick = () => drawer.classList.remove('open');
+    document.querySelectorAll('.pole-card').forEach((el) => el.addEventListener('click', () => openPoloDrawer(Number(el.dataset.pole))));
+
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach((t) => t.classList.remove('active'));
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    document.getElementById('productSelector').addEventListener('change', (e) => {
+      activeId = e.target.value;
+      updateShopifyPreview();
+      addLog(`Produit actif : ${products[activeId].title}`);
+    });
+
+    document.getElementById('btnGenerateAi').addEventListener('click', async () => {
+      const key = apiKeyInput.value.trim();
+      const p = products[activeId];
+      if (!key) { addLog('Ajoutez une clé API Gemini avant de générer.'); return; }
+      addLog('Génération Gemini en cours…');
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `Réponds uniquement en JSON valide {"description":"","seoTitle":"","seoDescription":""} pour le luminaire Japandi "${p.title}" (matériau: ${p.metaProduct.materiau}). Pas de suffixe Maison Japandi dans seoTitle.` }] }],
+          }),
+        });
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const match = raw.match(/\{[\s\S]*\}/);
+        if (!match) throw new Error('JSON absent');
+        const parsed = JSON.parse(match[0]);
+        if (parsed.description) p.description = parsed.description;
+        if (parsed.seoTitle) p.seo.title = cleanSeoSuffix(parsed.seoTitle);
+        if (parsed.seoDescription) p.seo.description = parsed.seoDescription;
+        updateShopifyPreview();
+        addLog('Fiche mise à jour via Gemini.');
+      } catch (err) {
+        addLog(`Erreur Gemini : ${err.message}`);
+      }
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const p = products[activeId];
+      const cleanSeoTitle = cleanSeoSuffix(p.seo.title || p.title);
+      const isSingle = p.variants.length <= 1;
+      const vars = isSingle ? [{ color: 'Default Title', price: p.price, stock: p.variants[0]?.stock || '0' }] : p.variants;
+      const headers = [
+        'Title', 'URL handle', 'Description', 'Vendor', 'Product category', 'Type', 'Tags',
+        'Published on online store', 'Status', 'Option1 name', 'Option1 value',
+        'Price', 'Charge tax', 'Inventory tracker', 'Inventory quantity',
+        'Continue selling when out of stock', 'Weight value (grams)', 'Weight unit for display',
+        'Requires shipping', 'Fulfillment service', 'Gift card', 'SEO title', 'SEO description',
+        'Alimentation (product.metafields.custom.alimentation)',
+        'Ampoule (product.metafields.custom.ampoule)',
+        'Dimensions (product.metafields.custom.dimensions)',
+        'Installation (product.metafields.custom.installation)',
+        'Matériau (product.metafields.custom.materiau)',
+      ];
+      const rows = vars.map((v, i) => [
+        i === 0 ? p.title : '', p.seo.handle, i === 0 ? `<p>${p.description}</p>` : '',
+        i === 0 ? p.vendor : '', i === 0 ? p.category : '', i === 0 ? p.type : '', i === 0 ? p.collections : '',
+        i === 0 ? 'FALSE' : '', i === 0 ? 'Draft' : '',
+        isSingle ? 'Title' : 'Couleur', isSingle ? 'Default Title' : v.color,
+        v.price, i === 0 ? 'TRUE' : '', i === 0 ? 'shopify' : '', v.stock,
+        i === 0 ? 'DENY' : '', i === 0 ? '0' : '', i === 0 ? 'kg' : '',
+        i === 0 ? 'TRUE' : '', i === 0 ? 'manual' : '', i === 0 ? 'FALSE' : '',
+        i === 0 ? cleanSeoTitle : '', i === 0 ? p.seo.description : '',
+        i === 0 ? p.metaProduct.alimentation : '', i === 0 ? p.metaProduct.ampoule : '',
+        i === 0 ? p.metaProduct.dimensions : '', i === 0 ? p.metaProduct.installation : '',
+        i === 0 ? p.metaProduct.materiau : '',
+      ]);
+      const esc = (v) => /[",\n;]/.test(String(v ?? '')) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? '');
+      const csv = '\uFEFF' + [headers, ...rows].map((r) => r.map(esc).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
+      const a = document.createElement('a');
       a.href = url;
-      a.download = `${handle}-shopify.csv`;
+      a.download = `${p.seo.handle}-shopify.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      addLog(`Export CSV généré pour ${p.title}`);
+      addLog(`CSV exporté (${p.seo.handle}-shopify.csv).`);
+    });
+
+    const atelier = createAtelierScene({
+      canvas: document.getElementById('sceneCanvas'),
+      onSelectPole: (poleId) => openPoloDrawer(poleId),
+    });
+
+    document.getElementById('btnZoomIn').onclick = () => atelier.zoomBy(0.85);
+    document.getElementById('btnZoomOut').onclick = () => atelier.zoomBy(1.18);
+    document.getElementById('btnResetCam').onclick = () => atelier.resetCamera();
+    document.getElementById('btnToggleLights').onclick = (e) => {
+      const mode = atelier.cycleLightsMode();
+      e.currentTarget.textContent = `Mode : ${mode === 'auto' ? 'Auto' : mode === 'on' ? 'Lampe ON' : 'Jour'}`;
+      addLog(`Éclairage atelier : ${mode}.`);
     };
 
-    // Initialisation
     updateShopifyPreview();
+    addLog('Atelier Three.js initialisé.');
   </script>
 </body>
 </html>
