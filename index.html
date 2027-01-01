@@ -46,50 +46,14 @@
       gap: 12px;
       flex-shrink: 0;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 15px;
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--sand);
-      border: 2px solid var(--text);
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #faf8f5;
-      color: var(--muted);
-    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sand); border: 2px solid var(--text); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill { font-size: 11px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border); background: #faf8f5; color: var(--muted); }
     .pill.ok { color: var(--ok); background: var(--ok-bg); border-color: #bfe0cd; }
 
-    .layout {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 280px 1fr 315px;
-      min-height: 0;
-    }
-
-    .col {
-      background: var(--panel);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
+    .layout { flex: 1; display: grid; grid-template-columns: 280px 1fr 315px; min-height: 0; }
+    .col { background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
     .col:last-child { border-right: none; }
     .col-center { background: var(--bg); }
 
@@ -103,18 +67,8 @@
       background: var(--panel);
       flex-shrink: 0;
     }
-    .col-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-    .col-body {
-      padding: 14px 16px;
-      overflow-y: auto;
-      flex: 1;
-    }
+    .col-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .col-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
 
     button {
       font-family: inherit;
@@ -136,225 +90,72 @@
     .btn-warn { background: var(--warn-bg); color: var(--warn); border-color: #e6cf8f; }
     .btn-sm { padding: 5px 9px; font-size: 12px; }
 
-    .filters {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .filter-btn {
-      text-align: left;
-      font-size: 12px;
-      padding: 6px 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .filters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
+    .filter-btn { text-align: left; font-size: 12px; padding: 6px 8px; display: flex; justify-content: space-between; align-items: center; }
     .filter-btn.active { background: var(--sand-soft); border-color: var(--text); font-weight: 600; }
 
-    .product-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      background: var(--panel);
-    }
+    .product-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; background: var(--panel); }
     .product-card.active { border-color: var(--text); background: var(--sand-soft); }
     .product-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-    .product-sub {
-      font-size: 11px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .product-sub { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
 
-    .badge {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-    }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; }
     .b-cours { background: var(--info-bg); color: var(--info); }
     .b-valider { background: var(--warn-bg); color: var(--warn); }
     .b-valide { background: var(--ok-bg); color: var(--ok); }
     .b-attente { background: #efede9; color: var(--muted); }
     .b-refaire { background: var(--danger-bg); color: var(--danger); }
 
-    .tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 12px 16px 0;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-    }
-    .tab {
-      border: none;
-      border-bottom: 2px solid transparent;
-      border-radius: 0;
-      padding: 9px 12px;
-      font-size: 13px;
-      color: var(--muted);
-      background: transparent;
-    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 16px 0; background: var(--panel); border-bottom: 1px solid var(--border); }
+    .tab { border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 9px 12px; font-size: 13px; color: var(--muted); background: transparent; }
     .tab.active { color: var(--text); border-bottom-color: var(--text); font-weight: 600; }
 
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-    .card-title {
-      font-size: 13px;
-      font-weight: 700;
-      margin: 0 0 12px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+    .card-title { font-size: 13px; font-weight: 700; margin: 0 0 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .field { margin-bottom: 10px; }
     .field:last-child { margin-bottom: 0; }
-    label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    input, textarea, select {
-      width: 100%;
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--text);
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 8px 10px;
-      outline: none;
-    }
+    label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+    input, textarea, select { width: 100%; font-family: inherit; font-size: 13px; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; outline: none; }
     input:focus, textarea:focus, select:focus { border-color: var(--text); }
     textarea { resize: vertical; min-height: 70px; line-height: 1.45; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
 
-    .variant-row {
-      display: grid;
-      grid-template-columns: 1fr 110px 90px auto;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 8px;
-    }
+    .ref-thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .ref-thumb { position: relative; width: 76px; height: 95px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #faf8f5; }
+    .ref-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ref-thumb button { position: absolute; top: 3px; right: 3px; padding: 1px 5px; font-size: 11px; border-radius: 6px; background: rgba(255,255,255,0.9); }
 
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 10px;
-    }
-    .img-slot {
-      aspect-ratio: 4 / 5;
-      border: 1px dashed #bfb7aa;
-      border-radius: 8px;
-      background: #faf8f5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      gap: 6px;
-    }
+    .variant-row { display: grid; grid-template-columns: 1fr 110px 90px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+    .img-slot { aspect-ratio: 4 / 5; border: 1px dashed #bfb7aa; border-radius: 8px; background: #faf8f5; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; text-align: center; font-size: 12px; color: var(--muted); gap: 6px; }
 
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
+    .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
     .check-item:last-child { border-bottom: none; }
-    .check-item input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      margin-top: 2px;
-      accent-color: var(--ok);
-    }
+    .check-item input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--ok); }
 
-    .agent-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 8px;
-      background: #faf8f5;
-    }
-    .agent-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 600;
-    }
+    .agent-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 8px; background: #faf8f5; }
+    .agent-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; }
     .agent-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .log-list {
-      font-size: 11px;
-      color: var(--muted);
-      max-height: 180px;
-      overflow-y: auto;
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-      margin-top: 12px;
-    }
+    .log-list { font-size: 11px; color: var(--muted); max-height: 180px; overflow-y: auto; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 12px; }
     .log-item { margin-bottom: 6px; line-height: 1.35; }
     .log-item span { color: var(--text); font-weight: 600; }
 
-    .seo-preview {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      background: #faf8f5;
-    }
+    .seo-preview { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: #faf8f5; }
     .seo-title { color: #1a0dab; font-size: 16px; font-weight: 500; margin-bottom: 2px; }
     .seo-url { color: #006621; font-size: 12px; margin-bottom: 4px; }
     .seo-desc { color: #4d5156; font-size: 13px; line-height: 1.4; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(46, 43, 40, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(46, 43, 40, 0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--panel);
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      width: 100%;
-      max-width: 500px;
-      padding: 18px;
-    }
+    .modal { background: var(--panel); border-radius: 12px; border: 1px solid var(--border); width: 100%; max-width: 500px; padding: 18px; }
     .modal h3 { margin: 0 0 12px 0; font-size: 16px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
     @media (max-width: 1100px) { .layout { grid-template-columns: 240px 1fr 270px; } }
-    @media (max-width: 860px) {
-      body { height: auto; }
-      .layout { grid-template-columns: 1fr; }
-      .col { border-right: none; border-bottom: 1px solid var(--border); }
-    }
+    @media (max-width: 860px) { body { height: auto; } .layout { grid-template-columns: 1fr; } .col { border-right: none; border-bottom: 1px solid var(--border); } }
   </style>
 </head>
 <body>
@@ -410,21 +211,17 @@
   </main>
 
   <aside class="col">
-    <div class="col-header">
-      <span class="col-title">Agents & Décisions</span>
-    </div>
+    <div class="col-header"><span class="col-title">Agents & Décisions</span></div>
     <div class="col-body">
       <div id="agentList"></div>
-
       <div class="card" style="margin-top:12px;background:#faf8f5;">
         <label for="decisionNote">Remarque (si relance ou génération)</label>
-        <textarea id="decisionNote" placeholder="Ex. : Garder les variantes Jaune / Crème, préciser la hauteur..."></textarea>
+        <textarea id="decisionNote" placeholder="Ex. : LED incluse, pas d'assemblage requis..."></textarea>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
           <button class="btn-ok" id="btnApprove">Valider le produit</button>
           <button class="btn-warn" id="btnRelaunch">Relancer avec remarque</button>
         </div>
       </div>
-
       <div class="log-list" id="logList"></div>
     </div>
   </aside>
@@ -434,28 +231,13 @@
 <div class="modal-backdrop" id="modalNew">
   <div class="modal">
     <h3>Déposer une idée de produit</h3>
-    <div class="field">
-      <label>Nom / Idée du produit (optionnel si l'IA nomme)</label>
-      <input id="newTitle" placeholder="Ex. : Brouillon – Suspension marbre" />
-    </div>
-    <div class="field">
-      <label>Lien fournisseur (mémo)</label>
-      <input id="newSupplier" placeholder="https://..." />
-    </div>
+    <div class="field"><label>Nom / Idée (optionnel)</label><input id="newTitle" placeholder="Ex. : Brouillon – Suspension marbre" /></div>
+    <div class="field"><label>Lien fournisseur (mémo)</label><input id="newSupplier" placeholder="https://..." /></div>
     <div class="grid-2">
-      <div class="field">
-        <label>Prix de vente estimé (€)</label>
-        <input id="newPrice" type="number" step="0.01" placeholder="124.90" />
-      </div>
-      <div class="field">
-        <label>Collection</label>
-        <input id="newCollection" placeholder="Suspension, Cuisine..." />
-      </div>
+      <div class="field"><label>Prix estimé (€)</label><input id="newPrice" type="number" step="0.01" placeholder="119.90" /></div>
+      <div class="field"><label>Collection</label><input id="newCollection" placeholder="Suspension, Cuisine..." /></div>
     </div>
-    <div class="field">
-      <label>Infos brutes fournisseur (specs, couleurs, dimensions)</label>
-      <textarea id="newNotes" placeholder="Colle ici les infos du fournisseur..."></textarea>
-    </div>
+    <div class="field"><label>Infos brutes fournisseur</label><textarea id="newNotes" placeholder="Colle ici les specs, couleurs, LED..."></textarea></div>
     <div class="modal-actions">
       <button id="btnCancelNew">Annuler</button>
       <button class="btn-primary" id="btnCreateNew">Ajouter en cours</button>
@@ -468,7 +250,7 @@
   <div class="modal">
     <h3>Clé API Gemini (session uniquement)</h3>
     <p style="font-size:12px;color:var(--muted);margin-top:0;">
-      La clé reste uniquement dans cet onglet (<code>sessionStorage</code>) et n’est jamais enregistrée dans le code GitHub.
+      Stockée uniquement dans cet onglet (<code>sessionStorage</code>).
     </p>
     <div class="field">
       <label>Modèle</label>
@@ -477,10 +259,7 @@
         <option value="gemini-2.5-flash">gemini-2.5-flash (ancien)</option>
       </select>
     </div>
-    <div class="field">
-      <label>Clé API Gemini</label>
-      <input id="geminiKeyInput" type="password" placeholder="AIza..." />
-    </div>
+    <div class="field"><label>Clé API Gemini</label><input id="geminiKeyInput" type="password" placeholder="AIza..." /></div>
     <div class="modal-actions">
       <button id="btnClearApi">Effacer</button>
       <button id="btnCancelApi">Fermer</button>
@@ -490,17 +269,53 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "maison_japandi_atelier_v4";
+  const STORAGE_KEY = "maison_japandi_atelier_v6";
   const SESSION_KEY = "maison_japandi_gemini_key";
   const SESSION_MODEL = "maison_japandi_gemini_model";
+
+  const INSTALL_TYPES = [
+    "Suspension à cordon",
+    "Plafonnier / fixation directe",
+    "Applique murale"
+  ];
+
+  const ASSEMBLY_OPTIONS = [
+    "Assemblage requis",
+    "Aucun assemblage requis"
+  ];
+
+  const POWER_OPTIONS = [
+    "220–240 V (compatible installation standard France)",
+    "Courant alternatif (AC), 90-260 V"
+  ];
+
+  const BULB_OPTIONS = [
+    "Non incluse (culot standard à prévoir)",
+    "Source lumineuse LED incluse",
+    "Incluse (LED blanc chaud)",
+    "LED intégrée (non remplaçable)"
+  ];
 
   const CHECKLIST_LABELS = [
     "Titre produit au format « Nom – Description courte »",
     "Au moins 1 variante couleur + prix renseignés",
-    "Champs méta Catégorie & Produit complets (sans « À vérifier »)",
+    "Champs méta cohérents & dimensions renseignées",
     "Blocs éditoriaux B1 et B2 renseignés (sur-titre, titre, description)",
     "SEO complet (titre, description, handle)"
   ];
+
+  function buildInstallationText(type, assembly) {
+    return `${type || INSTALL_TYPES[0]}\n${assembly || ASSEMBLY_OPTIONS[0]}`;
+  }
+
+  function parseInstallation(text) {
+    const raw = String(text || "");
+    const type = INSTALL_TYPES.find(t => raw.includes(t)) || INSTALL_TYPES[0];
+    const assembly = /aucun assemblage|sans assemblage|prêt à poser/i.test(raw)
+      ? "Aucun assemblage requis"
+      : "Assemblage requis";
+    return { type, assembly };
+  }
 
   const DEFAULT_DATA = {
     selectedId: "orlia",
@@ -512,8 +327,9 @@
         status: "valide",
         supplierUrl: "",
         notes: "Produit modèle importé depuis Shopify.",
+        refImages: [],
         title: "Orlia – Suspension Japandi compacte en pierre",
-        description: "Composée d'un cylindre compact en pierre naturel surmonté d'un socle en bois, cette suspension mise sur des proportions douces et mesurées. Sa lumière chaude descend en un faisceau discret qui instaure une ambiance sereine et chaleureuse. Elle trouve facilement sa place près d'une tête de lit, en groupe au dessus d'une table à manger ou sur un bureau épuré.",
+        description: "Composée d'un cylindre compact en pierre naturel surmonté d'un socle en bois, cette suspension mise sur des proportions douces et mesurées. Sa lumière chaude descend en un faisceau discret qui instaure une ambiance sereine et chaleureuse.",
         category: "Suspensions lumineuses",
         type: "Suspension",
         vendor: "Maison Japandi",
@@ -524,28 +340,16 @@
         ],
         metaCategory: { materiel: "Bois, Pierre", finition: "Mat", eclairage: "Éclairage LED", style: "Moderne, Minimaliste" },
         metaProduct: {
-          installation: "Suspension à cordon\nAssemblage requis",
-          alimentation: "220–240 V (compatible installation standard France)",
-          ampoule: "Non incluse (culot standard à prévoir)",
+          installType: INSTALL_TYPES[0],
+          assembly: ASSEMBLY_OPTIONS[0],
+          installation: buildInstallationText(INSTALL_TYPES[0], ASSEMBLY_OPTIONS[0]),
+          alimentation: POWER_OPTIONS[0],
+          ampoule: BULB_OPTIONS[0],
           materiau: "Pierre & bois",
           dimensions: "Diamètre : 6.5 cm\nHauteur du luminaire : 18.5 cm\nLongueur de câble : jusqu'à 170 cm (ajustable)"
         },
-        b1: {
-          ref: "Orlia B1",
-          subject: "Matières & proportions",
-          eyebrow: "Matières & proportions",
-          title: "Un cylindre compact au grain naturel",
-          description: "Plus ramassée que Halvo, Orlia associe un travertin poreux à un socle en bois tourné pour un rendu doux et équilibré. Ses micro-aspérités et son veinage rendent chaque pièce unique, en Bois brut ou en Noyer.",
-          image: "P-10-5.jpg"
-        },
-        b2: {
-          ref: "Orlia B2",
-          subject: "Composition & usage",
-          eyebrow: "Composition & usage",
-          title: "Pensée pour les duos et les trios",
-          description: "Alignée au-dessus d'un îlot, d'une table ou posée en chevet, sa silhouette courte rythme l'espace sans alourdir la ligne de vue. Ampoule non fournie : choisissez la teinte et la compatibilité variateur adaptées à votre pièce.",
-          image: "Mise en scène trio salle à manger"
-        },
+        b1: { ref: "Orlia B1", subject: "Matières & proportions", eyebrow: "Matières & proportions", title: "Un cylindre compact au grain naturel", description: "Plus ramassée que Halvo, Orlia associe un travertin poreux à un socle en bois tourné pour un rendu doux et équilibré.", image: "P-10-5.jpg" },
+        b2: { ref: "Orlia B2", subject: "Composition & usage", eyebrow: "Composition & usage", title: "Pensée pour les duos et les trios", description: "Alignée au-dessus d'un îlot, d'une table ou posée en chevet, sa silhouette courte rythme l'espace.", image: "Mise en scène trio salle à manger" },
         images: [
           { slot: "Image 1 — Principale", label: "Suspension fond neutre" },
           { slot: "Image 2 — Ambiance", label: "Chevet / duo chaleureux" },
@@ -562,7 +366,7 @@
         agents: [
           { name: "Rédacteur fiche", role: "Titre, description, SEO", status: "valide" },
           { name: "Éditorial B1 / B2", role: "Blocs métaobjets & sujets", status: "valide" },
-          { name: "Directeur visuel", role: "5 images 4:5 cohérentes", status: "valide" },
+          { name: "Lecteur visuel", role: "Photos fournisseur & cotes", status: "valide" },
           { name: "Contrôle qualité", role: "Checklist auto 5 règles", status: "valide" }
         ],
         logs: [{ time: "Modèle", text: "Fiche référence Orlia chargée." }]
@@ -582,7 +386,8 @@
   }
 
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch (e) {}
   }
 
   function getApiKey() { return sessionStorage.getItem(SESSION_KEY) || ""; }
@@ -595,9 +400,7 @@
     pill.classList.toggle("ok", hasKey);
   }
 
-  function getSelected() {
-    return state.products.find(p => p.id === state.selectedId) || state.products[0];
-  }
+  function getSelected() { return state.products.find(p => p.id === state.selectedId) || state.products[0]; }
 
   function statusLabel(s) {
     return {
@@ -609,36 +412,44 @@
     }[s] || [s, "b-attente"];
   }
 
-  function nowTime() {
-    return new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-  }
-
+  function nowTime() { return new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
   function addLog(p, text) { p.logs.unshift({ time: nowTime(), text }); }
 
   function escapeHtml(str) {
     return String(str ?? "")
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
+      .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  }
+
+  function normalizeMetaDefaults(p) {
+    p.category = p.category || "Suspensions lumineuses";
+    p.type = p.type || "Suspension";
+    p.vendor = "Maison Japandi";
+    const mp = p.metaProduct || {};
+    const parsed = parseInstallation(mp.installation);
+    mp.installType = INSTALL_TYPES.includes(mp.installType) ? mp.installType : parsed.type;
+    mp.assembly = ASSEMBLY_OPTIONS.includes(mp.assembly) ? mp.assembly : parsed.assembly;
+    mp.installation = buildInstallationText(mp.installType, mp.assembly);
+    mp.alimentation = mp.alimentation || POWER_OPTIONS[0];
+    mp.ampoule = mp.ampoule || BULB_OPTIONS[0];
+    p.metaProduct = mp;
   }
 
   function runAutoChecks(p) {
+    normalizeMetaDefaults(p);
     const hasTitleFormat = /\s[–-]\s/.test(p.title || "") && !(p.title || "").toLowerCase().includes("brouillon");
     const hasVariants = Array.isArray(p.variants) && p.variants.length > 0 && p.variants.every(v => v.color && v.price);
-    const metaVals = [
-      p.metaCategory.materiel, p.metaCategory.finition, p.metaCategory.eclairage, p.metaCategory.style,
-      p.metaProduct.installation, p.metaProduct.alimentation, p.metaProduct.ampoule, p.metaProduct.materiau, p.metaProduct.dimensions
-    ];
-    const metaOk = metaVals.every(v => v && !String(v).toLowerCase().includes("à vérifier"));
+    const metaOk = Boolean(p.metaCategory.materiel && p.metaProduct.materiau && p.metaProduct.dimensions && !String(p.metaProduct.dimensions).toLowerCase().includes("à vérifier"));
     const blocsOk = Boolean(p.b1.eyebrow && p.b1.title && p.b1.description && p.b2.eyebrow && p.b2.title && p.b2.description);
     const seoOk = Boolean(p.seo.title && p.seo.description && p.seo.handle);
 
     p.checks = [hasTitleFormat, hasVariants, metaOk, blocsOk, seoOk];
     const qaAgent = p.agents.find(a => a.name.includes("Contrôle"));
-    if (qaAgent && p.status !== "valide") {
-      qaAgent.status = p.checks.every(Boolean) ? "valide" : "refaire";
-    }
+    if (qaAgent && p.status !== "valide") qaAgent.status = p.checks.every(Boolean) ? "valide" : "refaire";
+  }
+
+  function renderSelectOptions(options, currentValue) {
+    const list = options.includes(currentValue) ? options : [currentValue, ...options];
+    return list.map(opt => `<option value="${escapeHtml(opt)}" ${opt === currentValue ? "selected" : ""}>${escapeHtml(opt)}</option>`).join("");
   }
 
   function renderFilters() {
@@ -648,16 +459,9 @@
       valider: state.products.filter(p => p.status === "valider").length,
       valide: state.products.filter(p => p.status === "valide").length
     };
-    const items = [
-      ["all", "Tous", counts.all],
-      ["cours", "En cours", counts.cours],
-      ["valider", "À valider", counts.valider],
-      ["valide", "Validés", counts.valide]
-    ];
+    const items = [["all", "Tous", counts.all], ["cours", "En cours", counts.cours], ["valider", "À valider", counts.valider], ["valide", "Validés", counts.valide]];
     document.getElementById("filters").innerHTML = items.map(([key, label, c]) => `
-      <button class="filter-btn ${state.filter === key ? "active" : ""}" data-filter="${key}">
-        <span>${label}</span><span>${c}</span>
-      </button>
+      <button class="filter-btn ${state.filter === key ? "active" : ""}" data-filter="${key}"><span>${label}</span><span>${c}</span></button>
     `).join("");
     document.querySelectorAll("[data-filter]").forEach(btn => {
       btn.onclick = () => { state.filter = btn.dataset.filter; saveState(); renderAll(); };
@@ -669,18 +473,32 @@
     document.getElementById("productList").innerHTML = list.length ? list.map(p => {
       const [label, cls] = statusLabel(p.status);
       const price = p.variants?.[0]?.price ? `${p.variants[0].price} €` : "—";
-      return `
-        <div class="product-card ${p.id === state.selectedId ? "active" : ""}" data-id="${p.id}">
-          <div class="product-name">${escapeHtml(p.title)}</div>
-          <div class="product-sub">
-            <span class="badge ${cls}">${label}</span>
-            <span>${price}</span>
-          </div>
-        </div>
-      `;
+      return `<div class="product-card ${p.id === state.selectedId ? "active" : ""}" data-id="${p.id}"><div class="product-name">${escapeHtml(p.title)}</div><div class="product-sub"><span class="badge ${cls}">${label}</span><span>${price}</span></div></div>`;
     }).join("") : `<div style="font-size:12px;color:var(--muted);">Aucun produit.</div>`;
     document.querySelectorAll(".product-card").forEach(card => {
       card.onclick = () => { state.selectedId = card.dataset.id; saveState(); renderAll(); };
+    });
+  }
+
+  function fileToCompressedDataUrl(file, maxSide = 1280) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve({ name: file.name, mimeType: "image/jpeg", dataUrl: canvas.toDataURL("image/jpeg", 0.82) });
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
     });
   }
 
@@ -688,7 +506,7 @@
     const p = getSelected();
     const btnGen = document.getElementById("btnGenerateGemini");
     btnGen.disabled = !p || isGenerating;
-    btnGen.textContent = isGenerating ? "Génération..." : "Générer fiche (Gemini)";
+    btnGen.textContent = isGenerating ? "Analyse & génération..." : "Générer fiche (Gemini)";
 
     if (!p) {
       document.getElementById("activeProductTitle").textContent = "Aucun produit";
@@ -697,10 +515,12 @@
       return;
     }
 
+    normalizeMetaDefaults(p);
+    p.refImages = p.refImages || [];
     const [sLabel] = statusLabel(p.status);
     const okCount = p.checks.filter(Boolean).length;
     document.getElementById("activeProductTitle").textContent = p.title;
-    document.getElementById("activeProductMeta").textContent = `${sLabel} • Contrôle ${okCount}/5`;
+    document.getElementById("activeProductMeta").textContent = `${sLabel} • Contrôle ${okCount}/5 • ${p.refImages.length} photo(s) source`;
 
     document.querySelectorAll(".tab").forEach(t => {
       t.classList.toggle("active", t.dataset.tab === state.activeTab);
@@ -712,13 +532,26 @@
     if (state.activeTab === "fiche") {
       ws.innerHTML = `
         <div class="card">
-          <div class="card-title">Infos brutes fournisseur (entrée pour Gemini)</div>
+          <div class="card-title">
+            <span>Sources fournisseur (texte + photos cotes/produit)</span>
+            <button class="btn-sm" id="btnUploadRef">+ Ajouter photo(s)</button>
+            <input type="file" id="refImageInput" accept="image/*" multiple style="display:none;" />
+          </div>
           <div class="grid-2">
             <div class="field"><label>Lien fournisseur (mémo)</label><input data-bind="supplierUrl" value="${escapeHtml(p.supplierUrl)}" placeholder="https://..." /></div>
             <div class="field"><label>Collections</label><input data-bind="collections" value="${escapeHtml(p.collections)}" /></div>
           </div>
           <div class="field"><label>Notes / Specs fournisseur</label><textarea data-bind="notes">${escapeHtml(p.notes)}</textarea></div>
+          <div class="ref-thumbs">
+            ${p.refImages.map((img, i) => `
+              <div class="ref-thumb">
+                <img src="${img.dataUrl}" alt="${escapeHtml(img.name)}" />
+                <button data-del-ref="${i}" title="Retirer">✕</button>
+              </div>
+            `).join("") || `<div style="font-size:12px;color:var(--muted);">Aucune photo source ajoutée (ajoute la photo produit et celle des dimensions).</div>`}
+          </div>
         </div>
+
         <div class="card">
           <div class="card-title">Fiche Shopify</div>
           <div class="field"><label>Titre (Nom – Description courte)</label><input data-bind="title" value="${escapeHtml(p.title)}" /></div>
@@ -729,6 +562,7 @@
             <div class="field"><label>Fournisseur</label><input data-bind="vendor" value="${escapeHtml(p.vendor)}" /></div>
           </div>
         </div>
+
         <div class="card">
           <div class="card-title"><span>Variantes (Couleur / Prix / Stock)</span><button class="btn-sm" id="btnAddVariant">+ Ajouter</button></div>
           ${p.variants.map((v, i) => `
@@ -741,8 +575,19 @@
           `).join("")}
         </div>
       `;
+
+      document.getElementById("btnUploadRef").onclick = () => document.getElementById("refImageInput").click();
+      document.getElementById("refImageInput").onchange = async (e) => {
+        const files = Array.from(e.target.files || []);
+        for (const f of files) p.refImages.push(await fileToCompressedDataUrl(f));
+        addLog(p, `${files.length} photo(s) source ajoutée(s).`);
+        saveState(); renderAll();
+      };
+      ws.querySelectorAll("[data-del-ref]").forEach(btn => {
+        btn.onclick = () => { p.refImages.splice(Number(btn.dataset.delRef), 1); saveState(); renderAll(); };
+      });
       document.getElementById("btnAddVariant").onclick = () => {
-        p.variants.push({ color: "Nouvelle couleur", price: p.variants[0]?.price || "124.90", stock: "0" });
+        p.variants.push({ color: "Nouvelle couleur", price: p.variants[0]?.price || "119.90", stock: "0" });
         runAutoChecks(p); saveState(); renderAll();
       };
       ws.querySelectorAll("[data-del-var]").forEach(btn => {
@@ -765,18 +610,48 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-title">Champs méta de produit</div>
-          <div class="field"><label>Installation</label><textarea data-mp="installation">${escapeHtml(p.metaProduct.installation)}</textarea></div>
+          <div class="card-title">Champs méta de produit (listes standardisées)</div>
           <div class="grid-2">
-            <div class="field"><label>Alimentation</label><input data-mp="alimentation" value="${escapeHtml(p.metaProduct.alimentation)}" /></div>
-            <div class="field"><label>Ampoule</label><input data-mp="ampoule" value="${escapeHtml(p.metaProduct.ampoule)}" /></div>
+            <div class="field">
+              <label>Installation — Type</label>
+              <select data-mp-install="installType">${renderSelectOptions(INSTALL_TYPES, p.metaProduct.installType)}</select>
+            </div>
+            <div class="field">
+              <label>Installation — Assemblage</label>
+              <select data-mp-install="assembly">${renderSelectOptions(ASSEMBLY_OPTIONS, p.metaProduct.assembly)}</select>
+            </div>
           </div>
+          <div class="hint">Aperçu Shopify : ${escapeHtml(p.metaProduct.installation).replace(/\n/g, " • ")}</div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="field">
+              <label>Alimentation</label>
+              <select data-mp="alimentation">${renderSelectOptions(POWER_OPTIONS, p.metaProduct.alimentation)}</select>
+            </div>
+            <div class="field">
+              <label>Ampoule</label>
+              <select data-mp="ampoule">${renderSelectOptions(BULB_OPTIONS, p.metaProduct.ampoule)}</select>
+            </div>
+          </div>
+
           <div class="field"><label>Matériau</label><input data-mp="materiau" value="${escapeHtml(p.metaProduct.materiau)}" /></div>
-          <div class="field"><label>Dimensions</label><textarea data-mp="dimensions">${escapeHtml(p.metaProduct.dimensions)}</textarea></div>
+          <div class="field"><label>Dimensions (extraites des photos/notes)</label><textarea data-mp="dimensions">${escapeHtml(p.metaProduct.dimensions)}</textarea></div>
         </div>
       `;
-      ws.querySelectorAll("[data-mc]").forEach(el => { el.oninput = () => { p.metaCategory[el.dataset.mc] = el.value; runAutoChecks(p); saveState(); renderAgents(); }; });
-      ws.querySelectorAll("[data-mp]").forEach(el => { el.oninput = () => { p.metaProduct[el.dataset.mp] = el.value; runAutoChecks(p); saveState(); renderAgents(); }; });
+      ws.querySelectorAll("[data-mc]").forEach(el => {
+        el.oninput = () => { p.metaCategory[el.dataset.mc] = el.value; runAutoChecks(p); saveState(); renderAgents(); };
+      });
+      ws.querySelectorAll("[data-mp-install]").forEach(sel => {
+        sel.onchange = () => {
+          p.metaProduct[sel.dataset.mpInstall] = sel.value;
+          p.metaProduct.installation = buildInstallationText(p.metaProduct.installType, p.metaProduct.assembly);
+          runAutoChecks(p); saveState(); renderWorkspace(); renderAgents();
+        };
+      });
+      ws.querySelectorAll("[data-mp]").forEach(el => {
+        const handler = () => { p.metaProduct[el.dataset.mp] = el.value; runAutoChecks(p); saveState(); renderAgents(); };
+        el.oninput = handler; el.onchange = handler;
+      });
     }
 
     if (state.activeTab === "blocs") {
@@ -892,38 +767,53 @@
     p.status = "cours";
     p.agents[0].status = "cours";
     p.agents[1].status = "cours";
-    addLog(p, `Appel Gemini (${getModel()}) en cours...`);
+    p.agents[2].status = (p.refImages?.length ? "cours" : "attente");
+    addLog(p, `Analyse Gemini (${p.refImages?.length || 0} photo(s)) en cours...`);
     saveState(); renderAll();
 
-    const prompt = `
+    const promptText = `
 Tu es l'agent éditorial de la marque Maison Japandi (luminaires Japandi / Wabi-Sabi, ton sobre, naturel, concret, en français).
-Évite absolument les formules grandiloquentes ou clichés IA ("élégance minérale", "quiétude lumineuse", "noblesse du marbre").
-Règle critique : n'invente jamais de dimensions ou chiffres absents ; mets "À vérifier" si manquant.
+Évite les clichés IA ("élégance minérale", "quiétude lumineuse", "noblesse du marbre").
+Utilise les photos fournies pour :
+1) Lire les dimensions/cotes si elles apparaissent sur une image (sinon "À vérifier").
+2) Enrichir le titre, la description et B1/B2 avec des détails visuels concrets.
 
-Noms déjà utilisés dans la boutique (à éviter) : ${existingNames || "aucun"}
+Règles fixes :
+- Catégorie : "Suspensions lumineuses"
+- Type : "Suspension"
+- Fournisseur : "Maison Japandi"
+- Choisis installType UNIQUEMENT parmi : ${JSON.stringify(INSTALL_TYPES)}
+- Choisis assembly UNIQUEMENT parmi : ${JSON.stringify(ASSEMBLY_OPTIONS)} (par défaut "${ASSEMBLY_OPTIONS[0]}", sauf si notes/photos indiquent clairement qu'aucun assemblage n'est requis)
+- Choisis alimentation UNIQUEMENT parmi : ${JSON.stringify(POWER_OPTIONS)}
+- Choisis ampoule UNIQUEMENT parmi : ${JSON.stringify(BULB_OPTIONS)}
+
+Noms déjà utilisés (à éviter) : ${existingNames || "aucun"}
 Produit actuel : ${p.title}
-Lien fournisseur (mémo) : ${p.supplierUrl || "non fourni"}
-Notes brutes fournisseur : ${p.notes || "aucune"}
-Remarque / relance : ${note || "aucune"}
-Sujet B1 demandé : ${p.b1.subject}
-Sujet B2 demandé : ${p.b2.subject}
+Notes fournisseur : ${p.notes || "aucune"}
+Remarque : ${note || "aucune"}
+Sujet B1 : ${p.b1.subject}
+Sujet B2 : ${p.b2.subject}
 
-Réponds UNIQUEMENT en JSON strict avec ce schéma :
+Réponds UNIQUEMENT en JSON strict :
 {
-  "name": "Nom court Japandi (1-2 syllabes)",
-  "title": "Nom – Description courte (ex: Kaze – Suspension Japandi en marbre)",
-  "description": "2-3 phrases sobres et utiles",
-  "category": "Suspensions lumineuses",
-  "type": "Suspension",
+  "name": "Nom court (1-2 syllabes)",
+  "title": "Nom – Description courte",
+  "description": "2-3 phrases sobres enrichies par les photos",
   "collections": "Suspension",
-  "variants": [{ "color": "Couleur", "price": "${p.variants?.[0]?.price || "124.90"}", "stock": "0" }],
+  "variants": [{ "color": "Couleur", "price": "${p.variants?.[0]?.price || "119.90"}", "stock": "0" }],
   "metaCategory": { "materiel": "", "finition": "", "eclairage": "", "style": "" },
-  "metaProduct": { "installation": "", "alimentation": "", "ampoule": "", "materiau": "", "dimensions": "" },
-  "b1": { "eyebrow": "Court (2-4 mots)", "title": "Titre sobre", "description": "Description 2-3 phrases" },
-  "b2": { "eyebrow": "Court (2-4 mots)", "title": "Titre sobre", "description": "Description 2-3 phrases" },
-  "seo": { "title": "Nom – Description courte", "description": "Méta-description <= 155 car.", "handle": "nom-description-courte" }
+  "metaProduct": { "installType": "", "assembly": "", "alimentation": "", "ampoule": "", "materiau": "", "dimensions": "" },
+  "b1": { "eyebrow": "", "title": "", "description": "" },
+  "b2": { "eyebrow": "", "title": "", "description": "" },
+  "seo": { "title": "", "description": "", "handle": "" }
 }
     `.trim();
+
+    const parts = [{ text: promptText }];
+    for (const img of (p.refImages || []).slice(0, 4)) {
+      const base64 = img.dataUrl.split(",")[1];
+      if (base64) parts.push({ inlineData: { mimeType: img.mimeType || "image/jpeg", data: base64 } });
+    }
 
     try {
       const model = getModel();
@@ -931,7 +821,7 @@ Réponds UNIQUEMENT en JSON strict avec ce schéma :
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
+          contents: [{ parts }],
           generationConfig: { responseMimeType: "application/json" }
         })
       });
@@ -942,12 +832,19 @@ Réponds UNIQUEMENT en JSON strict avec ce schéma :
 
       if (parsed.title) p.title = parsed.title;
       if (parsed.description) p.description = parsed.description;
-      if (parsed.category) p.category = parsed.category;
-      if (parsed.type) p.type = parsed.type;
       if (parsed.collections) p.collections = parsed.collections;
       if (Array.isArray(parsed.variants) && parsed.variants.length) p.variants = parsed.variants;
       Object.assign(p.metaCategory, parsed.metaCategory || {});
-      Object.assign(p.metaProduct, parsed.metaProduct || {});
+
+      const mp = parsed.metaProduct || {};
+      if (INSTALL_TYPES.includes(mp.installType)) p.metaProduct.installType = mp.installType;
+      if (ASSEMBLY_OPTIONS.includes(mp.assembly)) p.metaProduct.assembly = mp.assembly;
+      p.metaProduct.installation = buildInstallationText(p.metaProduct.installType, p.metaProduct.assembly);
+      if (POWER_OPTIONS.includes(mp.alimentation)) p.metaProduct.alimentation = mp.alimentation;
+      if (BULB_OPTIONS.includes(mp.ampoule)) p.metaProduct.ampoule = mp.ampoule;
+      if (mp.materiau) p.metaProduct.materiau = mp.materiau;
+      if (mp.dimensions) p.metaProduct.dimensions = mp.dimensions;
+
       Object.assign(p.b1, parsed.b1 || {});
       Object.assign(p.b2, parsed.b2 || {});
       Object.assign(p.seo, parsed.seo || {});
@@ -960,6 +857,7 @@ Réponds UNIQUEMENT en JSON strict avec ce schéma :
       p.status = "valider";
       p.agents[0].status = "valide";
       p.agents[1].status = "valide";
+      p.agents[2].status = p.refImages?.length ? "valide" : "attente";
       document.getElementById("decisionNote").value = "";
       addLog(p, `Fiche générée (${p.checks.filter(Boolean).length}/5 règles OK) — à valider.`);
     } catch (err) {
@@ -975,12 +873,9 @@ Réponds UNIQUEMENT en JSON strict avec ce schéma :
   document.getElementById("btnApprove").onclick = () => {
     const p = getSelected(); if (!p) return;
     runAutoChecks(p);
-    if (!p.checks.every(Boolean)) {
-      addLog(p, `Validation bloquée : contrôle ${p.checks.filter(Boolean).length}/5 incomplet.`);
-      saveState(); renderAgents(); return;
-    }
+    if (!p.checks.every(Boolean)) { addLog(p, `Validation bloquée : ${p.checks.filter(Boolean).length}/5.`); saveState(); renderAgents(); return; }
     p.status = "valide"; p.agents.forEach(a => a.status = "valide");
-    addLog(p, "Produit validé (5/5 règles OK)."); saveState(); renderAll();
+    addLog(p, "Produit validé (5/5)."); saveState(); renderAll();
   };
 
   document.getElementById("btnRelaunch").onclick = () => {
@@ -992,12 +887,13 @@ Réponds UNIQUEMENT en JSON strict avec ce schéma :
 
   document.getElementById("btnCopyShopify").onclick = () => {
     const p = getSelected(); if (!p) return;
+    normalizeMetaDefaults(p);
     const text = [
       `TITRE: ${p.title}`,
       `DESCRIPTION:\n${p.description}`,
       `VARIANTES: ${p.variants.map(v => `${v.color} (${v.price} €)`).join(" / ")}`,
-      `MÉTA CATÉGORIE: ${JSON.stringify(p.metaCategory)}`,
-      `MÉTA PRODUIT: ${JSON.stringify(p.metaProduct)}`,
+      `MÉTA CATÉGORIE:\n- Matériel: ${p.metaCategory.materiel}\n- Finition: ${p.metaCategory.finition}\n- Éclairage: ${p.metaCategory.eclairage}\n- Style: ${p.metaCategory.style}`,
+      `MÉTA PRODUIT:\n- Installation: ${p.metaProduct.installation.replace(/\n/g, " / ")}\n- Alimentation: ${p.metaProduct.alimentation}\n- Ampoule: ${p.metaProduct.ampoule}\n- Matériau: ${p.metaProduct.materiau}\n- Dimensions: ${p.metaProduct.dimensions.replace(/\n/g, " / ")}`,
       `B1 (${p.b1.subject}): ${p.b1.eyebrow} — ${p.b1.title} — ${p.b1.description}`,
       `B2 (${p.b2.subject}): ${p.b2.eyebrow} — ${p.b2.title} — ${p.b2.description}`,
       `SEO: ${p.seo.title} | ${p.seo.handle} | ${p.seo.description}`
@@ -1037,18 +933,13 @@ Réponds UNIQUEMENT en JSON strict avec ce schéma :
     modalApi.classList.add("open");
   };
   document.getElementById("btnCancelApi").onclick = () => modalApi.classList.remove("open");
-  document.getElementById("btnClearApi").onclick = () => {
-    sessionStorage.removeItem(SESSION_KEY);
-    document.getElementById("geminiKeyInput").value = "";
-    updateApiPill();
-  };
+  document.getElementById("btnClearApi").onclick = () => { sessionStorage.removeItem(SESSION_KEY); document.getElementById("geminiKeyInput").value = ""; updateApiPill(); };
   document.getElementById("btnSaveApi").onclick = () => {
     const k = document.getElementById("geminiKeyInput").value.trim();
     const m = document.getElementById("geminiModel").value;
     if (k) sessionStorage.setItem(SESSION_KEY, k); else sessionStorage.removeItem(SESSION_KEY);
     sessionStorage.setItem(SESSION_MODEL, m);
-    modalApi.classList.remove("open");
-    updateApiPill();
+    modalApi.classList.remove("open"); updateApiPill();
   };
 
   const modalNew = document.getElementById("modalNew");
@@ -1056,7 +947,7 @@ Réponds UNIQUEMENT en JSON strict avec ce schéma :
   document.getElementById("btnCancelNew").onclick = () => modalNew.classList.remove("open");
   document.getElementById("btnCreateNew").onclick = () => {
     const title = document.getElementById("newTitle").value.trim() || "Brouillon – à nommer";
-    const price = document.getElementById("newPrice").value.trim() || "124.90";
+    const price = document.getElementById("newPrice").value.trim() || "119.90";
     const collections = document.getElementById("newCollection").value.trim() || "Suspension";
     const supplierUrl = document.getElementById("newSupplier").value.trim();
     const notes = document.getElementById("newNotes").value.trim();
@@ -1064,12 +955,20 @@ Réponds UNIQUEMENT en JSON strict avec ce schéma :
     const shortName = title.split(/[–-]/)[0].trim();
 
     const prod = {
-      id, status: "cours", supplierUrl, notes, title,
+      id, status: "cours", supplierUrl, notes, refImages: [], title,
       description: notes || "À générer avec Gemini...",
       category: "Suspensions lumineuses", type: "Suspension", vendor: "Maison Japandi", collections,
       variants: [{ color: "À vérifier", price, stock: "0" }],
       metaCategory: { materiel: "", finition: "", eclairage: "", style: "" },
-      metaProduct: { installation: "", alimentation: "", ampoule: "", materiau: "", dimensions: "À vérifier" },
+      metaProduct: {
+        installType: INSTALL_TYPES[0],
+        assembly: ASSEMBLY_OPTIONS[0],
+        installation: buildInstallationText(INSTALL_TYPES[0], ASSEMBLY_OPTIONS[0]),
+        alimentation: POWER_OPTIONS[0],
+        ampoule: BULB_OPTIONS[0],
+        materiau: "",
+        dimensions: "À vérifier"
+      },
       b1: { ref: `${shortName} B1`, subject: "Matières & proportions", eyebrow: "", title: "", description: "", image: "" },
       b2: { ref: `${shortName} B2`, subject: "Mise en scène & usage", eyebrow: "", title: "", description: "", image: "" },
       images: [
@@ -1084,7 +983,7 @@ Réponds UNIQUEMENT en JSON strict avec ce schéma :
       agents: [
         { name: "Rédacteur fiche", role: "Titre, description, SEO", status: "cours" },
         { name: "Éditorial B1 / B2", role: "Blocs métaobjets & sujets", status: "attente" },
-        { name: "Directeur visuel", role: "5 images 4:5 cohérentes", status: "attente" },
+        { name: "Lecteur visuel", role: "Photos fournisseur & cotes", status: "attente" },
         { name: "Contrôle qualité", role: "Checklist auto 5 règles", status: "attente" }
       ],
       logs: [{ time: nowTime(), text: "Nouvelle idée déposée." }]
