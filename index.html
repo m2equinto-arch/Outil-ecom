@@ -828,7 +828,16 @@ JSON strict uniquement :
       if (!res.ok) throw new Error(data.error?.message || `Erreur HTTP ${res.status}`);
       const parsed = JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
 
-      if (parsed.title) p.title = parsed.title;
+      const cleanName = (parsed.name || p.title.split(/[–-]/).pop() || "Sora")
+      .replace(/^suspension\s+/i, "")
+      .trim();
+      const rawTitle = (parsed.title || "").replace(/\s*[-–—]\s*/g, " – ").trim();
+      const partsTitle = rawTitle.split(" – ");
+      const shortDesc = partsTitle.length > 1
+      ? (partsTitle[0].toLowerCase().includes(cleanName.toLowerCase()) ? partsTitle.slice(1).join(" - ") : partsTitle[0])
+      : "Suspension Japandi en travertin";
+      p.title = `${cleanName} – ${shortDesc.trim()}`;
+      
       if (parsed.description) p.description = parsed.description;
       if (parsed.collections) p.collections = parsed.collections;
       if (Array.isArray(parsed.variants) && parsed.variants.length) p.variants = parsed.variants;
