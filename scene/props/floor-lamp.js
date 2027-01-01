@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { COLORS, footY } from '../config.js';
-import { cyl, group, put } from '../build.js';
+import { COLORS } from '../config.js';
+import { cyl, group, put, footY } from '../build.js';
 
 export function buildLoungeLamp(x = -2.2, z = -0.7) {
   const g = group(x, 0, z);
