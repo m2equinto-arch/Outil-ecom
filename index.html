@@ -661,6 +661,46 @@
       resize: vertical;
       min-height: 80px;
     }
+    /* Fond fondu + contrôles propres */
+    .atelier-view {
+      background: radial-gradient(circle at 52% 48%, #f8f5ef 0%, #efe9de 100%);
+    }
+    .viewport {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+    .isometric-bg {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 18px;
+      mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 72%, transparent 100%);
+      mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 72%, transparent 100%);
+    }
+    .controls-overlay {
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+    }
+    .ctrl-btn {
+      width: auto;
+      min-width: 32px;
+      padding: 0 10px;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hotspot.active .hotspot-tag {
+      border-color: var(--text-dark);
+      background: #2e2b28;
+      color: #faf8f5;
+    }
+    .topbar-left h2 {
+      text-transform: none !important;
+      letter-spacing: 0.02em;
+    }
   </style>
 </head>
 <body>
@@ -1086,6 +1126,7 @@
     function openPoloDrawer(poleId) {
       const p = products[activeProductId];
       drawer.classList.add("open");
+      setActivePole(poleId);
 
       if (poleId === 1) {
         drawerTitle.innerText = "1. Fiche & notes";
@@ -1198,8 +1239,16 @@
 
     function closeDrawer() {
       drawer.classList.remove("open");
+      setActivePole(null);
     }
-
+    
+    // Mettre en surbrillance le pôle actif dans l'atelier et le panneau droit
+    function setActivePole(poleId) {
+      document.querySelectorAll(".hotspot").forEach((el, idx) => {
+        el.classList.toggle("active", idx + 1 === poleId);
+      });
+    }
+    
     function savePole(poleId) {
       const p = products[activeProductId];
       if (poleId === 1) {
